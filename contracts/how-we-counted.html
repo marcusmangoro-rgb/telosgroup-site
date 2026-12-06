@@ -166,6 +166,22 @@
   .examples li { color: var(--ink); }
   @media (max-width: 760px) { .split { grid-template-columns: 1fr; gap: 28px; } }
 
+  .signup { margin: 18px 0 0; max-width: 46rem; }
+  .su-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  .signup label { font-size: 14px; color: var(--muted); font-weight: 500; }
+  .signup input[type=text], .signup input[type=email], .signup select, .signup textarea { display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 1px solid var(--muted); border-radius: 6px; padding: 9px 10px; }
+  .signup input:focus-visible, .signup select:focus-visible, .signup textarea:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+  .su-wide { grid-column: 1 / -1; }
+  .su-check { display: block; margin: 14px 0; font-size: 15px; }
+  .su-check input { margin-right: 8px; }
+  .su-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .su-note { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+  .signup-box { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--rule); }
+  .signup-box h3 { color: var(--ink); margin: 0 0 6px; }
+  .preview-note { font-size: 15px; color: var(--muted); margin: 0 0 14px; }
+  .signup button.cta { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+  @media (max-width: 560px) { .su-grid { grid-template-columns: 1fr; } }
+
   /* Header and footer: the same on every page (site-pro, 15 Nov) */
   header.top { border-bottom: 1px solid var(--rule); }
   header.top .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; max-width: 980px; padding-top: 0; padding-bottom: 0; }
@@ -197,7 +213,7 @@
  "description": "How Telos Group counts the public contracts coming up on its trade and area pages, and how to correct us.",
  "url": "https://telosgroup.co.uk/contracts/how-we-counted.html",
  "inLanguage": "en-GB",
- "dateModified": "2026-12-01",
+ "dateModified": "2026-12-06",
  "isPartOf": {
   "@type": "WebSite",
   "name": "Telos Group",
@@ -255,7 +271,7 @@
 
   <section class="method">
     <h2>Where the data comes from</h2>
-    <p>The counts come from published public contract records: the notices public bodies publish when they award a contract, and when they advertise one. The figures on every page are as of 1 December 2026. Contains public sector information licensed under the Open Government Licence v3.0.</p>
+    <p>The counts come from published public contract records: the notices public bodies publish when they award a contract, and when they advertise one. The figures on every page are as of 6 December 2026. Contains public sector information licensed under the Open Government Licence v3.0.</p>
     <p>Some smaller contracts in Wales and Northern Ireland are published only in places we don&#x27;t yet see, so the figures there are likely to be lower than the real number. We have not published pages for Scotland yet.</p>
   </section>
 

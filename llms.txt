@@ -37,57 +37,159 @@ Pages that count the public contracts in each trade and part of the UK whose cur
 
 - [Contracts coming up, by trade and area](https://telosgroup.co.uk/contracts/)
 <!--gen:contracts_pages-->
-- [Building repairs and maintenance contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/building-maintenance-contracts-east-midlands.html): 34 contracts, data as of 2026-12-01
-- [Building repairs and maintenance contracts coming up in the East of England](https://telosgroup.co.uk/contracts/building-maintenance-contracts-east-of-england.html): 32 contracts, data as of 2026-12-01
-- [Building repairs and maintenance contracts coming up in London](https://telosgroup.co.uk/contracts/building-maintenance-contracts-london.html): 54 contracts, data as of 2026-12-01
-- [Building repairs and maintenance contracts coming up in the North East](https://telosgroup.co.uk/contracts/building-maintenance-contracts-north-east.html): 19 contracts, data as of 2026-12-01
-- [Building repairs and maintenance contracts coming up in the North West](https://telosgroup.co.uk/contracts/building-maintenance-contracts-north-west.html): 24 contracts, data as of 2026-12-01
-- [Building repairs and maintenance contracts coming up in the South East](https://telosgroup.co.uk/contracts/building-maintenance-contracts-south-east.html): 80 contracts, data as of 2026-12-01
-- [Building repairs and maintenance contracts coming up in the South West](https://telosgroup.co.uk/contracts/building-maintenance-contracts-south-west.html): 32 contracts, data as of 2026-12-01
-- [Building repairs and maintenance contracts coming up in the West Midlands](https://telosgroup.co.uk/contracts/building-maintenance-contracts-west-midlands.html): 26 contracts, data as of 2026-12-01
-- [Building repairs and maintenance contracts coming up in Yorkshire and the Humber](https://telosgroup.co.uk/contracts/building-maintenance-contracts-yorkshire.html): 25 contracts, data as of 2026-12-01
-- [Cleaning contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/cleaning-contracts-east-midlands.html): 34 contracts, data as of 2026-12-01
-- [Cleaning contracts coming up in the East of England](https://telosgroup.co.uk/contracts/cleaning-contracts-east-of-england.html): 69 contracts, data as of 2026-12-01
-- [Cleaning contracts coming up in London](https://telosgroup.co.uk/contracts/cleaning-contracts-london.html): 76 contracts, data as of 2026-12-01
-- [Cleaning contracts coming up in the North East](https://telosgroup.co.uk/contracts/cleaning-contracts-north-east.html): 21 contracts, data as of 2026-12-01
-- [Cleaning contracts coming up in the North West](https://telosgroup.co.uk/contracts/cleaning-contracts-north-west.html): 48 contracts, data as of 2026-12-01
-- [Cleaning contracts coming up in the South East](https://telosgroup.co.uk/contracts/cleaning-contracts-south-east.html): 85 contracts, data as of 2026-12-01
-- [Cleaning contracts coming up in the South West](https://telosgroup.co.uk/contracts/cleaning-contracts-south-west.html): 76 contracts, data as of 2026-12-01
-- [Cleaning contracts coming up in the West Midlands](https://telosgroup.co.uk/contracts/cleaning-contracts-west-midlands.html): 71 contracts, data as of 2026-12-01
-- [Cleaning contracts coming up in Yorkshire and the Humber](https://telosgroup.co.uk/contracts/cleaning-contracts-yorkshire.html): 38 contracts, data as of 2026-12-01
-- [Fire safety contracts coming up in London](https://telosgroup.co.uk/contracts/fire-safety-contracts-london.html): 17 contracts, data as of 2026-12-01
-- [Fire safety contracts coming up in the South East](https://telosgroup.co.uk/contracts/fire-safety-contracts-south-east.html): 19 contracts, data as of 2026-12-01
-- [Grounds maintenance contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/grounds-maintenance-contracts-east-midlands.html): 35 contracts, data as of 2026-12-01
-- [Grounds maintenance contracts coming up in the East of England](https://telosgroup.co.uk/contracts/grounds-maintenance-contracts-east-of-england.html): 53 contracts, data as of 2026-12-01
-- [Grounds maintenance contracts coming up in London](https://telosgroup.co.uk/contracts/grounds-maintenance-contracts-london.html): 27 contracts, data as of 2026-12-01
-- [Grounds maintenance contracts coming up in the North West](https://telosgroup.co.uk/contracts/grounds-maintenance-contracts-north-west.html): 46 contracts, data as of 2026-12-01
-- [Grounds maintenance contracts coming up in the South East](https://telosgroup.co.uk/contracts/grounds-maintenance-contracts-south-east.html): 57 contracts, data as of 2026-12-01
-- [Grounds maintenance contracts coming up in the South West](https://telosgroup.co.uk/contracts/grounds-maintenance-contracts-south-west.html): 33 contracts, data as of 2026-12-01
-- [Grounds maintenance contracts coming up in the West Midlands](https://telosgroup.co.uk/contracts/grounds-maintenance-contracts-west-midlands.html): 39 contracts, data as of 2026-12-01
-- [Grounds maintenance contracts coming up in Yorkshire and the Humber](https://telosgroup.co.uk/contracts/grounds-maintenance-contracts-yorkshire.html): 48 contracts, data as of 2026-12-01
-- [Hard landscaping contracts coming up in the South East](https://telosgroup.co.uk/contracts/hard-landscaping-contracts-south-east.html): 19 contracts, data as of 2026-12-01
-- [Minor building works contracts coming up in London](https://telosgroup.co.uk/contracts/minor-building-works-contracts-london.html): 18 contracts, data as of 2026-12-01
-- [Painting and decorating contracts coming up in the South East](https://telosgroup.co.uk/contracts/painting-decorating-contracts-south-east.html): 24 contracts, data as of 2026-12-01
-- [Roofing contracts coming up in London](https://telosgroup.co.uk/contracts/roofing-contracts-london.html): 20 contracts, data as of 2026-12-01
-- [Roofing contracts coming up in the South East](https://telosgroup.co.uk/contracts/roofing-contracts-south-east.html): 33 contracts, data as of 2026-12-01
-- [School and community transport contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/school-transport-contracts-east-midlands.html): 27 contracts, data as of 2026-12-01
-- [School and community transport contracts coming up in the East of England](https://telosgroup.co.uk/contracts/school-transport-contracts-east-of-england.html): 18 contracts, data as of 2026-12-01
-- [School and community transport contracts coming up in the North West](https://telosgroup.co.uk/contracts/school-transport-contracts-north-west.html): 17 contracts, data as of 2026-12-01
-- [School and community transport contracts coming up in the South East](https://telosgroup.co.uk/contracts/school-transport-contracts-south-east.html): 160 contracts, data as of 2026-12-01
-- [Surfacing and groundworks contracts coming up in the South East](https://telosgroup.co.uk/contracts/surfacing-groundworks-contracts-south-east.html): 25 contracts, data as of 2026-12-01
-- [Tree surgery contracts coming up in London](https://telosgroup.co.uk/contracts/tree-surgery-contracts-london.html): 19 contracts, data as of 2026-12-01
-- [Tree surgery contracts coming up in the North West](https://telosgroup.co.uk/contracts/tree-surgery-contracts-north-west.html): 18 contracts, data as of 2026-12-01
-- [Tree surgery contracts coming up in the South East](https://telosgroup.co.uk/contracts/tree-surgery-contracts-south-east.html): 28 contracts, data as of 2026-12-01
-- [Waste collection and skip hire contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/waste-collection-contracts-east-midlands.html): 17 contracts, data as of 2026-12-01
-- [Waste collection and skip hire contracts coming up in the East of England](https://telosgroup.co.uk/contracts/waste-collection-contracts-east-of-england.html): 15 contracts, data as of 2026-12-01
-- [Waste collection and skip hire contracts coming up in the North West](https://telosgroup.co.uk/contracts/waste-collection-contracts-north-west.html): 22 contracts, data as of 2026-12-01
-- [Waste collection and skip hire contracts coming up in the South East](https://telosgroup.co.uk/contracts/waste-collection-contracts-south-east.html): 33 contracts, data as of 2026-12-01
-- [Waste collection and skip hire contracts coming up in the South West](https://telosgroup.co.uk/contracts/waste-collection-contracts-south-west.html): 19 contracts, data as of 2026-12-01
-- [Waste collection and skip hire contracts coming up in the West Midlands](https://telosgroup.co.uk/contracts/waste-collection-contracts-west-midlands.html): 12 contracts, data as of 2026-12-01
-- [Waste collection and skip hire contracts coming up in Yorkshire and the Humber](https://telosgroup.co.uk/contracts/waste-collection-contracts-yorkshire.html): 13 contracts, data as of 2026-12-01
-- [Windows, doors and glazing contracts coming up in London](https://telosgroup.co.uk/contracts/windows-doors-glazing-contracts-london.html): 22 contracts, data as of 2026-12-01
-- [Windows, doors and glazing contracts coming up in the South East](https://telosgroup.co.uk/contracts/windows-doors-glazing-contracts-south-east.html): 40 contracts, data as of 2026-12-01
-- [Windows, doors and glazing contracts coming up in the West Midlands](https://telosgroup.co.uk/contracts/windows-doors-glazing-contracts-west-midlands.html): 17 contracts, data as of 2026-12-01
+- [Building repairs and maintenance contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/building-maintenance-contracts-east-midlands.html): 42 contracts, data as of 2026-12-06
+- [Building repairs and maintenance contracts coming up in the East of England](https://telosgroup.co.uk/contracts/building-maintenance-contracts-east-of-england.html): 37 contracts, data as of 2026-12-06
+- [Building repairs and maintenance contracts coming up in London](https://telosgroup.co.uk/contracts/building-maintenance-contracts-london.html): 71 contracts, data as of 2026-12-06
+- [Building repairs and maintenance contracts coming up in the North East](https://telosgroup.co.uk/contracts/building-maintenance-contracts-north-east.html): 24 contracts, data as of 2026-12-06
+- [Building repairs and maintenance contracts coming up in the North West](https://telosgroup.co.uk/contracts/building-maintenance-contracts-north-west.html): 33 contracts, data as of 2026-12-06
+- [Building repairs and maintenance contracts coming up in the South East](https://telosgroup.co.uk/contracts/building-maintenance-contracts-south-east.html): 92 contracts, data as of 2026-12-06
+- [Building repairs and maintenance contracts coming up in the South West](https://telosgroup.co.uk/contracts/building-maintenance-contracts-south-west.html): 40 contracts, data as of 2026-12-06
+- [Building repairs and maintenance contracts coming up in the West Midlands](https://telosgroup.co.uk/contracts/building-maintenance-contracts-west-midlands.html): 36 contracts, data as of 2026-12-06
+- [Building repairs and maintenance contracts coming up in Yorkshire and the Humber](https://telosgroup.co.uk/contracts/building-maintenance-contracts-yorkshire.html): 44 contracts, data as of 2026-12-06
+- [Catering contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/catering-contracts-east-midlands.html): 20 contracts, data as of 2026-12-06
+- [Catering contracts coming up in the East of England](https://telosgroup.co.uk/contracts/catering-contracts-east-of-england.html): 35 contracts, data as of 2026-12-06
+- [Catering contracts coming up in London](https://telosgroup.co.uk/contracts/catering-contracts-london.html): 55 contracts, data as of 2026-12-06
+- [Catering contracts coming up in the North West](https://telosgroup.co.uk/contracts/catering-contracts-north-west.html): 28 contracts, data as of 2026-12-06
+- [Catering contracts coming up in the South East](https://telosgroup.co.uk/contracts/catering-contracts-south-east.html): 53 contracts, data as of 2026-12-06
+- [Catering contracts coming up in the South West](https://telosgroup.co.uk/contracts/catering-contracts-south-west.html): 29 contracts, data as of 2026-12-06
+- [Catering contracts coming up in the West Midlands](https://telosgroup.co.uk/contracts/catering-contracts-west-midlands.html): 34 contracts, data as of 2026-12-06
+- [Catering contracts coming up in Yorkshire and the Humber](https://telosgroup.co.uk/contracts/catering-contracts-yorkshire.html): 16 contracts, data as of 2026-12-06
+- [Cleaning contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/cleaning-contracts-east-midlands.html): 33 contracts, data as of 2026-12-06
+- [Cleaning contracts coming up in the East of England](https://telosgroup.co.uk/contracts/cleaning-contracts-east-of-england.html): 70 contracts, data as of 2026-12-06
+- [Cleaning contracts coming up in London](https://telosgroup.co.uk/contracts/cleaning-contracts-london.html): 73 contracts, data as of 2026-12-06
+- [Cleaning contracts coming up in the North East](https://telosgroup.co.uk/contracts/cleaning-contracts-north-east.html): 21 contracts, data as of 2026-12-06
+- [Cleaning contracts coming up in the North West](https://telosgroup.co.uk/contracts/cleaning-contracts-north-west.html): 48 contracts, data as of 2026-12-06
+- [Cleaning contracts coming up in the South East](https://telosgroup.co.uk/contracts/cleaning-contracts-south-east.html): 84 contracts, data as of 2026-12-06
+- [Cleaning contracts coming up in the South West](https://telosgroup.co.uk/contracts/cleaning-contracts-south-west.html): 76 contracts, data as of 2026-12-06
+- [Cleaning contracts coming up in the West Midlands](https://telosgroup.co.uk/contracts/cleaning-contracts-west-midlands.html): 70 contracts, data as of 2026-12-06
+- [Cleaning contracts coming up in Yorkshire and the Humber](https://telosgroup.co.uk/contracts/cleaning-contracts-yorkshire.html): 38 contracts, data as of 2026-12-06
+- [Demolition and asbestos contracts coming up in the East of England](https://telosgroup.co.uk/contracts/demolition-asbestos-contracts-east-of-england.html): 16 contracts, data as of 2026-12-06
+- [Demolition and asbestos contracts coming up in London](https://telosgroup.co.uk/contracts/demolition-asbestos-contracts-london.html): 16 contracts, data as of 2026-12-06
+- [Demolition and asbestos contracts coming up in the North East](https://telosgroup.co.uk/contracts/demolition-asbestos-contracts-north-east.html): 15 contracts, data as of 2026-12-06
+- [Demolition and asbestos contracts coming up in the North West](https://telosgroup.co.uk/contracts/demolition-asbestos-contracts-north-west.html): 16 contracts, data as of 2026-12-06
+- [Demolition and asbestos contracts coming up in the South East](https://telosgroup.co.uk/contracts/demolition-asbestos-contracts-south-east.html): 17 contracts, data as of 2026-12-06
+- [Demolition and asbestos contracts coming up in Yorkshire and the Humber](https://telosgroup.co.uk/contracts/demolition-asbestos-contracts-yorkshire.html): 19 contracts, data as of 2026-12-06
+- [Disabled adaptations contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/disabled-adaptations-contracts-east-midlands.html): 15 contracts, data as of 2026-12-06
+- [Disabled adaptations contracts coming up in the North West](https://telosgroup.co.uk/contracts/disabled-adaptations-contracts-north-west.html): 40 contracts, data as of 2026-12-06
+- [Dog warden and kennelling contracts coming up in the South East](https://telosgroup.co.uk/contracts/dog-warden-kennelling-contracts-south-east.html): 15 contracts, data as of 2026-12-06
+- [Drainage contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/drainage-contracts-east-midlands.html): 18 contracts, data as of 2026-12-06
+- [Drainage contracts coming up in London](https://telosgroup.co.uk/contracts/drainage-contracts-london.html): 15 contracts, data as of 2026-12-06
+- [Drainage contracts coming up in the South East](https://telosgroup.co.uk/contracts/drainage-contracts-south-east.html): 21 contracts, data as of 2026-12-06
+- [Electrical testing contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/electrical-testing-contracts-east-midlands.html): 17 contracts, data as of 2026-12-06
+- [Electrical testing contracts coming up in the East of England](https://telosgroup.co.uk/contracts/electrical-testing-contracts-east-of-england.html): 19 contracts, data as of 2026-12-06
+- [Electrical testing contracts coming up in London](https://telosgroup.co.uk/contracts/electrical-testing-contracts-london.html): 25 contracts, data as of 2026-12-06
+- [Electrical testing contracts coming up in the North West](https://telosgroup.co.uk/contracts/electrical-testing-contracts-north-west.html): 23 contracts, data as of 2026-12-06
+- [Electrical testing contracts coming up in the South East](https://telosgroup.co.uk/contracts/electrical-testing-contracts-south-east.html): 31 contracts, data as of 2026-12-06
+- [Electrical testing contracts coming up in the West Midlands](https://telosgroup.co.uk/contracts/electrical-testing-contracts-west-midlands.html): 23 contracts, data as of 2026-12-06
+- [Fire safety contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/fire-safety-contracts-east-midlands.html): 25 contracts, data as of 2026-12-06
+- [Fire safety contracts coming up in the East of England](https://telosgroup.co.uk/contracts/fire-safety-contracts-east-of-england.html): 35 contracts, data as of 2026-12-06
+- [Fire safety contracts coming up in London](https://telosgroup.co.uk/contracts/fire-safety-contracts-london.html): 42 contracts, data as of 2026-12-06
+- [Fire safety contracts coming up in the North East](https://telosgroup.co.uk/contracts/fire-safety-contracts-north-east.html): 15 contracts, data as of 2026-12-06
+- [Fire safety contracts coming up in the North West](https://telosgroup.co.uk/contracts/fire-safety-contracts-north-west.html): 38 contracts, data as of 2026-12-06
+- [Fire safety contracts coming up in the South East](https://telosgroup.co.uk/contracts/fire-safety-contracts-south-east.html): 47 contracts, data as of 2026-12-06
+- [Fire safety contracts coming up in the South West](https://telosgroup.co.uk/contracts/fire-safety-contracts-south-west.html): 31 contracts, data as of 2026-12-06
+- [Fire safety contracts coming up in the West Midlands](https://telosgroup.co.uk/contracts/fire-safety-contracts-west-midlands.html): 36 contracts, data as of 2026-12-06
+- [Fire safety contracts coming up in Yorkshire and the Humber](https://telosgroup.co.uk/contracts/fire-safety-contracts-yorkshire.html): 26 contracts, data as of 2026-12-06
+- [Funeral services contracts coming up in the South East](https://telosgroup.co.uk/contracts/funeral-services-contracts-south-east.html): 16 contracts, data as of 2026-12-06
+- [Grounds maintenance contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/grounds-maintenance-contracts-east-midlands.html): 37 contracts, data as of 2026-12-06
+- [Grounds maintenance contracts coming up in the East of England](https://telosgroup.co.uk/contracts/grounds-maintenance-contracts-east-of-england.html): 60 contracts, data as of 2026-12-06
+- [Grounds maintenance contracts coming up in London](https://telosgroup.co.uk/contracts/grounds-maintenance-contracts-london.html): 30 contracts, data as of 2026-12-06
+- [Grounds maintenance contracts coming up in the North East](https://telosgroup.co.uk/contracts/grounds-maintenance-contracts-north-east.html): 16 contracts, data as of 2026-12-06
+- [Grounds maintenance contracts coming up in the North West](https://telosgroup.co.uk/contracts/grounds-maintenance-contracts-north-west.html): 51 contracts, data as of 2026-12-06
+- [Grounds maintenance contracts coming up in the South East](https://telosgroup.co.uk/contracts/grounds-maintenance-contracts-south-east.html): 66 contracts, data as of 2026-12-06
+- [Grounds maintenance contracts coming up in the South West](https://telosgroup.co.uk/contracts/grounds-maintenance-contracts-south-west.html): 36 contracts, data as of 2026-12-06
+- [Grounds maintenance contracts coming up in the West Midlands](https://telosgroup.co.uk/contracts/grounds-maintenance-contracts-west-midlands.html): 41 contracts, data as of 2026-12-06
+- [Grounds maintenance contracts coming up in Yorkshire and the Humber](https://telosgroup.co.uk/contracts/grounds-maintenance-contracts-yorkshire.html): 49 contracts, data as of 2026-12-06
+- [Hard landscaping contracts coming up in the South East](https://telosgroup.co.uk/contracts/hard-landscaping-contracts-south-east.html): 25 contracts, data as of 2026-12-06
+- [Insulation and retrofit contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/insulation-retrofit-contracts-east-midlands.html): 17 contracts, data as of 2026-12-06
+- [Interpreting and translation contracts coming up in London](https://telosgroup.co.uk/contracts/interpreting-translation-contracts-london.html): 19 contracts, data as of 2026-12-06
+- [Interpreting and translation contracts coming up in the North West](https://telosgroup.co.uk/contracts/interpreting-translation-contracts-north-west.html): 15 contracts, data as of 2026-12-06
+- [Interpreting and translation contracts coming up in the South East](https://telosgroup.co.uk/contracts/interpreting-translation-contracts-south-east.html): 16 contracts, data as of 2026-12-06
+- [Interpreting and translation contracts coming up in Yorkshire and the Humber](https://telosgroup.co.uk/contracts/interpreting-translation-contracts-yorkshire.html): 15 contracts, data as of 2026-12-06
+- [Lift maintenance contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/lift-maintenance-contracts-east-midlands.html): 15 contracts, data as of 2026-12-06
+- [Lift maintenance contracts coming up in the East of England](https://telosgroup.co.uk/contracts/lift-maintenance-contracts-east-of-england.html): 39 contracts, data as of 2026-12-06
+- [Lift maintenance contracts coming up in London](https://telosgroup.co.uk/contracts/lift-maintenance-contracts-london.html): 29 contracts, data as of 2026-12-06
+- [Lift maintenance contracts coming up in the North West](https://telosgroup.co.uk/contracts/lift-maintenance-contracts-north-west.html): 30 contracts, data as of 2026-12-06
+- [Lift maintenance contracts coming up in the South East](https://telosgroup.co.uk/contracts/lift-maintenance-contracts-south-east.html): 28 contracts, data as of 2026-12-06
+- [Lift maintenance contracts coming up in the West Midlands](https://telosgroup.co.uk/contracts/lift-maintenance-contracts-west-midlands.html): 21 contracts, data as of 2026-12-06
+- [Lift maintenance contracts coming up in Yorkshire and the Humber](https://telosgroup.co.uk/contracts/lift-maintenance-contracts-yorkshire.html): 20 contracts, data as of 2026-12-06
+- [Mechanical services contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/mechanical-services-contracts-east-midlands.html): 17 contracts, data as of 2026-12-06
+- [Mechanical services contracts coming up in the East of England](https://telosgroup.co.uk/contracts/mechanical-services-contracts-east-of-england.html): 34 contracts, data as of 2026-12-06
+- [Mechanical services contracts coming up in London](https://telosgroup.co.uk/contracts/mechanical-services-contracts-london.html): 39 contracts, data as of 2026-12-06
+- [Mechanical services contracts coming up in the North East](https://telosgroup.co.uk/contracts/mechanical-services-contracts-north-east.html): 19 contracts, data as of 2026-12-06
+- [Mechanical services contracts coming up in the North West](https://telosgroup.co.uk/contracts/mechanical-services-contracts-north-west.html): 32 contracts, data as of 2026-12-06
+- [Mechanical services contracts coming up in the South East](https://telosgroup.co.uk/contracts/mechanical-services-contracts-south-east.html): 33 contracts, data as of 2026-12-06
+- [Mechanical services contracts coming up in the South West](https://telosgroup.co.uk/contracts/mechanical-services-contracts-south-west.html): 33 contracts, data as of 2026-12-06
+- [Minor building works contracts coming up in the East of England](https://telosgroup.co.uk/contracts/minor-building-works-contracts-east-of-england.html): 29 contracts, data as of 2026-12-06
+- [Minor building works contracts coming up in London](https://telosgroup.co.uk/contracts/minor-building-works-contracts-london.html): 45 contracts, data as of 2026-12-06
+- [Minor building works contracts coming up in the North West](https://telosgroup.co.uk/contracts/minor-building-works-contracts-north-west.html): 43 contracts, data as of 2026-12-06
+- [Minor building works contracts coming up in the South East](https://telosgroup.co.uk/contracts/minor-building-works-contracts-south-east.html): 39 contracts, data as of 2026-12-06
+- [Minor building works contracts coming up in the South West](https://telosgroup.co.uk/contracts/minor-building-works-contracts-south-west.html): 23 contracts, data as of 2026-12-06
+- [Minor building works contracts coming up in the West Midlands](https://telosgroup.co.uk/contracts/minor-building-works-contracts-west-midlands.html): 23 contracts, data as of 2026-12-06
+- [Painting and decorating contracts coming up in the South East](https://telosgroup.co.uk/contracts/painting-decorating-contracts-south-east.html): 25 contracts, data as of 2026-12-06
+- [Playgrounds contracts coming up in London](https://telosgroup.co.uk/contracts/playgrounds-contracts-london.html): 20 contracts, data as of 2026-12-06
+- [Playgrounds contracts coming up in the South East](https://telosgroup.co.uk/contracts/playgrounds-contracts-south-east.html): 23 contracts, data as of 2026-12-06
+- [Printing contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/printing-contracts-east-midlands.html): 15 contracts, data as of 2026-12-06
+- [Printing contracts coming up in the East of England](https://telosgroup.co.uk/contracts/printing-contracts-east-of-england.html): 20 contracts, data as of 2026-12-06
+- [Printing contracts coming up in the North West](https://telosgroup.co.uk/contracts/printing-contracts-north-west.html): 16 contracts, data as of 2026-12-06
+- [Printing contracts coming up in the South East](https://telosgroup.co.uk/contracts/printing-contracts-south-east.html): 19 contracts, data as of 2026-12-06
+- [Roofing contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/roofing-contracts-east-midlands.html): 18 contracts, data as of 2026-12-06
+- [Roofing contracts coming up in London](https://telosgroup.co.uk/contracts/roofing-contracts-london.html): 37 contracts, data as of 2026-12-06
+- [Roofing contracts coming up in the North East](https://telosgroup.co.uk/contracts/roofing-contracts-north-east.html): 22 contracts, data as of 2026-12-06
+- [Roofing contracts coming up in the North West](https://telosgroup.co.uk/contracts/roofing-contracts-north-west.html): 34 contracts, data as of 2026-12-06
+- [Roofing contracts coming up in the South East](https://telosgroup.co.uk/contracts/roofing-contracts-south-east.html): 59 contracts, data as of 2026-12-06
+- [Roofing contracts coming up in the South West](https://telosgroup.co.uk/contracts/roofing-contracts-south-west.html): 27 contracts, data as of 2026-12-06
+- [Roofing contracts coming up in Wales](https://telosgroup.co.uk/contracts/roofing-contracts-wales.html): 15 contracts, data as of 2026-12-06
+- [Roofing contracts coming up in the West Midlands](https://telosgroup.co.uk/contracts/roofing-contracts-west-midlands.html): 25 contracts, data as of 2026-12-06
+- [Roofing contracts coming up in Yorkshire and the Humber](https://telosgroup.co.uk/contracts/roofing-contracts-yorkshire.html): 30 contracts, data as of 2026-12-06
+- [School and community transport contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/school-transport-contracts-east-midlands.html): 415 contracts, data as of 2026-12-06
+- [School and community transport contracts coming up in the East of England](https://telosgroup.co.uk/contracts/school-transport-contracts-east-of-england.html): 60 contracts, data as of 2026-12-06
+- [School and community transport contracts coming up in London](https://telosgroup.co.uk/contracts/school-transport-contracts-london.html): 114 contracts, data as of 2026-12-06
+- [School and community transport contracts coming up in the North East](https://telosgroup.co.uk/contracts/school-transport-contracts-north-east.html): 23 contracts, data as of 2026-12-06
+- [School and community transport contracts coming up in the North West](https://telosgroup.co.uk/contracts/school-transport-contracts-north-west.html): 45 contracts, data as of 2026-12-06
+- [School and community transport contracts coming up in the South East](https://telosgroup.co.uk/contracts/school-transport-contracts-south-east.html): 435 contracts, data as of 2026-12-06
+- [School and community transport contracts coming up in the South West](https://telosgroup.co.uk/contracts/school-transport-contracts-south-west.html): 267 contracts, data as of 2026-12-06
+- [School and community transport contracts coming up in the West Midlands](https://telosgroup.co.uk/contracts/school-transport-contracts-west-midlands.html): 18 contracts, data as of 2026-12-06
+- [School and community transport contracts coming up in Yorkshire and the Humber](https://telosgroup.co.uk/contracts/school-transport-contracts-yorkshire.html): 168 contracts, data as of 2026-12-06
+- [Security guarding contracts coming up in the East of England](https://telosgroup.co.uk/contracts/security-guarding-contracts-east-of-england.html): 21 contracts, data as of 2026-12-06
+- [Security guarding contracts coming up in London](https://telosgroup.co.uk/contracts/security-guarding-contracts-london.html): 29 contracts, data as of 2026-12-06
+- [Security guarding contracts coming up in the North West](https://telosgroup.co.uk/contracts/security-guarding-contracts-north-west.html): 22 contracts, data as of 2026-12-06
+- [Security guarding contracts coming up in the South East](https://telosgroup.co.uk/contracts/security-guarding-contracts-south-east.html): 28 contracts, data as of 2026-12-06
+- [Security guarding contracts coming up in the West Midlands](https://telosgroup.co.uk/contracts/security-guarding-contracts-west-midlands.html): 19 contracts, data as of 2026-12-06
+- [Security guarding contracts coming up in Yorkshire and the Humber](https://telosgroup.co.uk/contracts/security-guarding-contracts-yorkshire.html): 22 contracts, data as of 2026-12-06
+- [Security systems contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/security-systems-contracts-east-midlands.html): 26 contracts, data as of 2026-12-06
+- [Security systems contracts coming up in the East of England](https://telosgroup.co.uk/contracts/security-systems-contracts-east-of-england.html): 15 contracts, data as of 2026-12-06
+- [Security systems contracts coming up in the South East](https://telosgroup.co.uk/contracts/security-systems-contracts-south-east.html): 27 contracts, data as of 2026-12-06
+- [Security systems contracts coming up in the South West](https://telosgroup.co.uk/contracts/security-systems-contracts-south-west.html): 21 contracts, data as of 2026-12-06
+- [Security systems contracts coming up in the West Midlands](https://telosgroup.co.uk/contracts/security-systems-contracts-west-midlands.html): 16 contracts, data as of 2026-12-06
+- [Security systems contracts coming up in Yorkshire and the Humber](https://telosgroup.co.uk/contracts/security-systems-contracts-yorkshire.html): 16 contracts, data as of 2026-12-06
+- [Solar, heat pumps and EV chargers contracts coming up in the South West](https://telosgroup.co.uk/contracts/solar-heat-pumps-ev-contracts-south-west.html): 16 contracts, data as of 2026-12-06
+- [Solar, heat pumps and EV chargers contracts coming up in Yorkshire and the Humber](https://telosgroup.co.uk/contracts/solar-heat-pumps-ev-contracts-yorkshire.html): 20 contracts, data as of 2026-12-06
+- [Surfacing and groundworks contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/surfacing-groundworks-contracts-east-midlands.html): 52 contracts, data as of 2026-12-06
+- [Surfacing and groundworks contracts coming up in the North West](https://telosgroup.co.uk/contracts/surfacing-groundworks-contracts-north-west.html): 23 contracts, data as of 2026-12-06
+- [Surfacing and groundworks contracts coming up in the South East](https://telosgroup.co.uk/contracts/surfacing-groundworks-contracts-south-east.html): 38 contracts, data as of 2026-12-06
+- [Surfacing and groundworks contracts coming up in the South West](https://telosgroup.co.uk/contracts/surfacing-groundworks-contracts-south-west.html): 18 contracts, data as of 2026-12-06
+- [Surfacing and groundworks contracts coming up in Yorkshire and the Humber](https://telosgroup.co.uk/contracts/surfacing-groundworks-contracts-yorkshire.html): 18 contracts, data as of 2026-12-06
+- [Tree surgery contracts coming up in London](https://telosgroup.co.uk/contracts/tree-surgery-contracts-london.html): 24 contracts, data as of 2026-12-06
+- [Tree surgery contracts coming up in the North West](https://telosgroup.co.uk/contracts/tree-surgery-contracts-north-west.html): 18 contracts, data as of 2026-12-06
+- [Tree surgery contracts coming up in the South East](https://telosgroup.co.uk/contracts/tree-surgery-contracts-south-east.html): 29 contracts, data as of 2026-12-06
+- [Waste collection and skip hire contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/waste-collection-contracts-east-midlands.html): 24 contracts, data as of 2026-12-06
+- [Waste collection and skip hire contracts coming up in the East of England](https://telosgroup.co.uk/contracts/waste-collection-contracts-east-of-england.html): 20 contracts, data as of 2026-12-06
+- [Waste collection and skip hire contracts coming up in the North West](https://telosgroup.co.uk/contracts/waste-collection-contracts-north-west.html): 28 contracts, data as of 2026-12-06
+- [Waste collection and skip hire contracts coming up in the South East](https://telosgroup.co.uk/contracts/waste-collection-contracts-south-east.html): 40 contracts, data as of 2026-12-06
+- [Waste collection and skip hire contracts coming up in the South West](https://telosgroup.co.uk/contracts/waste-collection-contracts-south-west.html): 26 contracts, data as of 2026-12-06
+- [Waste collection and skip hire contracts coming up in the West Midlands](https://telosgroup.co.uk/contracts/waste-collection-contracts-west-midlands.html): 17 contracts, data as of 2026-12-06
+- [Waste collection and skip hire contracts coming up in Yorkshire and the Humber](https://telosgroup.co.uk/contracts/waste-collection-contracts-yorkshire.html): 16 contracts, data as of 2026-12-06
+- [Water hygiene contracts coming up in the East of England](https://telosgroup.co.uk/contracts/water-hygiene-contracts-east-of-england.html): 20 contracts, data as of 2026-12-06
+- [Water hygiene contracts coming up in the South East](https://telosgroup.co.uk/contracts/water-hygiene-contracts-south-east.html): 23 contracts, data as of 2026-12-06
+- [Windows, doors and glazing contracts coming up in the East Midlands](https://telosgroup.co.uk/contracts/windows-doors-glazing-contracts-east-midlands.html): 17 contracts, data as of 2026-12-06
+- [Windows, doors and glazing contracts coming up in the East of England](https://telosgroup.co.uk/contracts/windows-doors-glazing-contracts-east-of-england.html): 19 contracts, data as of 2026-12-06
+- [Windows, doors and glazing contracts coming up in London](https://telosgroup.co.uk/contracts/windows-doors-glazing-contracts-london.html): 36 contracts, data as of 2026-12-06
+- [Windows, doors and glazing contracts coming up in the North East](https://telosgroup.co.uk/contracts/windows-doors-glazing-contracts-north-east.html): 20 contracts, data as of 2026-12-06
+- [Windows, doors and glazing contracts coming up in the North West](https://telosgroup.co.uk/contracts/windows-doors-glazing-contracts-north-west.html): 27 contracts, data as of 2026-12-06
+- [Windows, doors and glazing contracts coming up in the South East](https://telosgroup.co.uk/contracts/windows-doors-glazing-contracts-south-east.html): 53 contracts, data as of 2026-12-06
+- [Windows, doors and glazing contracts coming up in the West Midlands](https://telosgroup.co.uk/contracts/windows-doors-glazing-contracts-west-midlands.html): 26 contracts, data as of 2026-12-06
+- [Windows, doors and glazing contracts coming up in Yorkshire and the Humber](https://telosgroup.co.uk/contracts/windows-doors-glazing-contracts-yorkshire.html): 21 contracts, data as of 2026-12-06
 <!--/gen:contracts_pages-->
 
 ## Pages
