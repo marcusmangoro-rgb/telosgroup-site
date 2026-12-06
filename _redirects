@@ -1,0 +1,5 @@
+# Netlify redirects (7 Dec 2026). /f/<key>/ is a TenderTip subscriber's own list of the tenders sent to them. The pages
+# are NOT in this public repo: Netlify proxies the path to the Telos server (Caddy, signup.telosgroup.co.uk), which
+# serves them from a private folder. Keys are unguessable HMACs; the server gives no listing. See tendertip-alerts
+# history_page.py and tools/history_pages.py.
+/f/*  https://signup.telosgroup.co.uk/f/:splat  200!
