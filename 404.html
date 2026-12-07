@@ -65,6 +65,10 @@
   .foot .fb img { width: 22px; height: 22px; }
   .legal { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 14px; font-size: 13px; }
   @media (max-width: 760px) { .foot { grid-template-columns: 1fr 1fr; } .foot > div:first-child { grid-column: 1 / -1; } }
+  /* Phone header (7 Dec 2026): the three links stay on one line at 390px and below since Sign in was added */
+  .top nav { white-space: nowrap; }
+  @media (max-width: 480px) { .brand small { display: none; } .top nav a { margin-left: 2px; } }
+  @media (max-width: 350px) { .top nav a { font-size: 14px; padding: 12px 4px; } }
 </style>
 <style>
   .nf { padding-top: 8px; padding-bottom: 56px; }
