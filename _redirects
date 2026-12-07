@@ -3,3 +3,7 @@
 # serves them from a private folder. Keys are unguessable HMACs; the server gives no listing. See tendertip-alerts
 # history_page.py and tools/history_pages.py.
 /f/*  https://signup.telosgroup.co.uk/f/:splat  200!
+
+# 7 Dec 2026: firm sign-in and settings (ops/account_server.py on the Telos server, behind Caddy).
+/account/*  https://signup.telosgroup.co.uk/account/:splat  200!
+/account  https://signup.telosgroup.co.uk/account/  200!
