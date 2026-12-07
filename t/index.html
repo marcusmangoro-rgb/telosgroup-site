@@ -15,6 +15,9 @@
   letter, so this page can only forward to those three notice pages: there is no open redirect and no list of keys
   to publish. One GoatCounter event ("click/<key>", no cookies) is counted when JavaScript runs, then the page
   forwards at once. Link scanners that fetch the page without running JavaScript are not counted.
+  7 Dec 2026: the same click is also sent to our own server (POST https://signup.telosgroup.co.uk/c/<key>, no cookies,
+  no body beyond "v=1"; tender-digest telos/click_beacon.py), which counts every click, repeats included, at once. The
+  server keeps the time, the key and a browser class (phone, computer, automated); never the IP address.
   Keep PORTALS identical to click_track.PORTALS (tests/test_click_tracking.py in tendertip-alerts compares them).
 -->
 <style>
@@ -50,6 +53,7 @@
     s: ['https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=', /^(?:[A-Z]{3}\d{3,9})$/]
   };
   var COUNTER = 'https://telosgroup.goatcounter.com/count';
+  var BEACON = 'https://signup.telosgroup.co.uk/c/';
 
   function param(name) {
     var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(location.search);
@@ -64,8 +68,13 @@
     var ua = navigator.userAgent || '';
     return navigator.webdriver || /bot|crawl|spider|slurp|headless|preview|scan|monitor|python|curl|wget/i.test(ua);
   }
+  function own(key) {
+    try { if (navigator.sendBeacon && navigator.sendBeacon(BEACON + key, 'v=1')) return; } catch (e) {}
+    try { fetch(BEACON + key, {method: 'POST', body: 'v=1', mode: 'no-cors', keepalive: true, credentials: 'omit'}); } catch (e) {}
+  }
   function count(key, code) {
     if (!/^[a-z2-7]{12}$/.test(key) || looksAutomated()) return false;
+    own(key);
     var url = COUNTER + '?p=' + encodeURIComponent('click/' + key) + '&e=true&t=' + encodeURIComponent(code)
       + '&rnd=' + Math.random().toString(36).slice(2);
     try { if (navigator.sendBeacon && navigator.sendBeacon(url)) return false; } catch (e) {}
