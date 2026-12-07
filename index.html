@@ -107,6 +107,10 @@
 
   .trades { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 0; padding: 0; list-style: none; }
   .trades li { background: var(--wash); border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; font-size: 15px; color: var(--ink); }
+  /* 7 Dec 2026: grouped list (an li holding a <b> heading) shows as cards, not pills */
+  .trades:has(li > b) { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .trades li:has(> b) { border-radius: 10px; padding: 12px 14px; white-space: normal; font-size: 14px; line-height: 1.45; color: var(--muted, #555); }
+  .trades li > b { display: block; font-size: 16px; color: var(--ink); margin-bottom: 4px; }
 
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
   .two-col p { margin: 0 0 12px; }
@@ -151,7 +155,7 @@
     .stat { gap: 4px; }
     .stat .big { font-size: 48px; }
   }
-  .trades li { white-space: nowrap; }
+  .trades li:not(:has(> b)) { white-space: nowrap; }
   @media (max-width: 360px) { .brand small { display: none; } }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .cta:not(.secondary) { color: #0d1a14; }
