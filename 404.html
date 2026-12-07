@@ -65,6 +65,20 @@
   .foot .fb img { width: 22px; height: 22px; }
   .legal { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 14px; font-size: 13px; }
   @media (max-width: 760px) { .foot { grid-template-columns: 1fr 1fr; } .foot > div:first-child { grid-column: 1 / -1; } }
+  /* Motion: the same on every page (site-plan-1207). Small and quick: 150 to 250ms, easing out, colour, opacity and
+     transform only, so nothing on the page moves position. All of it sits behind prefers-reduced-motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+    html { scroll-behavior: smooth; }
+    a, button, summary, select, input, textarea { transition: color .15s ease-out, background-color .15s ease-out, border-color .15s ease-out, box-shadow .15s ease-out, filter .15s ease-out, transform .15s ease-out, text-decoration-color .15s ease-out, outline-offset .15s ease-out; }
+    a:focus-visible, summary:focus-visible, button:focus-visible { outline-offset: 3px; }
+    .cta:hover { transform: translateY(-1px); box-shadow: 0 4px 12px -6px rgba(15, 40, 30, .45); }
+    .cta:active { transform: translateY(0) scale(.98); box-shadow: none; transition-duration: .08s; }
+  }
+  a:not(.cta):not(.brand):hover { text-decoration-color: transparent; }
+  .cta:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+  [id] { scroll-margin-top: 16px; }
 </style>
 <style>
   .nf { padding-top: 8px; padding-bottom: 56px; }

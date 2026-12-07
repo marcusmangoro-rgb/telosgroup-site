@@ -51,9 +51,9 @@
   a { color: var(--green); }
   a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
   .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-  /* One moving moment only (site-pro, 15 Nov): the sample email fills in once when it comes into view. Turned on
+  /* The sample email fills in once (site-pro, 15 Nov; quicker and eased out from site-plan-1207) when it comes into view. Turned on
      by the script at the end; never with reduced motion; everything is visible without JavaScript. */
-  .anim .phone .em > *, .anim .phone .em-c > li { opacity: 0; transform: translateY(6px); transition: opacity .4s ease, transform .4s ease; transition-delay: var(--d, 0ms); }
+  .anim .phone .em > *, .anim .phone .em-c > li { opacity: 0; transform: translateY(6px); transition: opacity .25s ease-out, transform .25s cubic-bezier(.2, .7, .2, 1); transition-delay: var(--d, 0ms); }
   .anim .phone.in .em > *, .anim .phone.in .em-c > li { opacity: 1; transform: none; }
   /* This week's figures: a still line in the hero (was a scrolling tape above the header until 15 Nov) */
   .week { margin: 22px 0 0; padding: 12px 0 0; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); max-width: 60ch; font-variant-numeric: tabular-nums; }
@@ -244,6 +244,38 @@
   .signup button.cta { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
   @media (max-width: 560px) { .su-grid { grid-template-columns: 1fr; } }
 
+  /* Motion: the same on every page (site-plan-1207). Small and quick: 150 to 250ms, easing out, colour, opacity and
+     transform only, so nothing on the page moves position. All of it sits behind prefers-reduced-motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+    html { scroll-behavior: smooth; }
+    a, button, summary, select, input, textarea { transition: color .15s ease-out, background-color .15s ease-out, border-color .15s ease-out, box-shadow .15s ease-out, filter .15s ease-out, transform .15s ease-out, text-decoration-color .15s ease-out, outline-offset .15s ease-out; }
+    a:focus-visible, summary:focus-visible, button:focus-visible { outline-offset: 3px; }
+    .cta:hover { transform: translateY(-1px); box-shadow: 0 4px 12px -6px rgba(15, 40, 30, .45); }
+    .cta:active { transform: translateY(0) scale(.98); box-shadow: none; transition-duration: .08s; }
+  }
+  a:not(.cta):not(.brand):hover { text-decoration-color: transparent; }
+  .cta:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+  [id] { scroll-margin-top: 16px; }
+  /* Home page motion (site-plan-1207): the area picker eases from one answer to the next, squares fade between
+     shades, and sections below the first screen fade up once as they arrive. Classes are added by the scripts at
+     the end, after the generated parts, so none of this depends on what the weekly build writes. */
+  @keyframes swap-in { from { opacity: 0; transform: translateY(4px); } }
+  .tile:hover:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 1px var(--muted); }
+  @media (prefers-reduced-motion: no-preference) {
+    .tile { transition: background-color .25s ease-out, color .25s ease-out, box-shadow .15s ease-out, transform .15s ease-out; }
+    .tile:hover { transform: translateY(-1px); }
+    .tile:active { transform: scale(.97); transition-duration: .08s; }
+    .area-grid.upd .area-result > * { animation: swap-in .22s cubic-bezier(.2, .7, .2, 1) both; }
+    .area-grid.upd .area-result > :nth-child(2) { animation-delay: .03s; }
+    .area-grid.upd .area-result > :nth-child(3) { animation-delay: .06s; }
+    .area-grid.upd .area-result > :nth-child(n+4) { animation-delay: .09s; }
+    .area-grid.upd .tc { animation: swap-in .2s cubic-bezier(.2, .7, .2, 1) both; }
+    .anim main > section.rv { opacity: 0; transform: translateY(8px); transition: opacity .25s ease-out, transform .25s cubic-bezier(.2, .7, .2, 1); }
+    .anim main > section.rv.in { opacity: 1; transform: none; }
+  }
+  @media print { .anim main > section.rv { opacity: 1; transform: none; } }
 </style>
 <!--gen:jsonld-->
 <script type="application/ld+json">
@@ -495,6 +527,9 @@
     <p class="legal">© <!--gen:year-->2026<!--/gen:year--> Telos Group. Contains public sector information licensed under the Open Government Licence v3.0.</p>
   </div>
 </footer>
+<!-- Fetch a page of this site a moment before it is opened (hover or press), so the next page appears at once.
+     Fetch only: no scripts run and nothing is counted until the page is really opened. Skips the server's pages. -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"or":[{"href_matches":"/account*"},{"href_matches":"/f/*"},{"href_matches":"/t/*"},{"href_matches":"/fb/*"},{"href_matches":"/c/*"},{"href_matches":"/*.mp4*"}]}}]},"eagerness":"moderate"}]}</script>
 <script data-goatcounter="https://telosgroup.goatcounter.com/count" async src="/js/count.js"></script>
 <script>
 /* 'How much work is there near you?': reads the counts in #area-data (written by site_gen/home_extras.py).
@@ -508,7 +543,8 @@
   var pick = document.querySelector('.area-pick'), ts = document.getElementById('ap-trade'),
       rs = document.getElementById('ap-region'), pc = document.getElementById('ap-pc'),
       note = document.getElementById('ap-pc-note'), out = document.getElementById('ap-result'),
-      tiles = [].slice.call(document.querySelectorAll('.tile')), typed = '';
+      tiles = [].slice.call(document.querySelectorAll('.tile')), typed = '',
+      grid = document.querySelector('.area-grid'), shown = ts.value + rs.value;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
   function fmt(n) { return n.toLocaleString('en-GB'); }
   function lf(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
@@ -527,6 +563,7 @@
     if (x) h += '<p class="ar-ex">One of the contracts: ' + esc(lf(x[0])) + ' in ' + esc(x[1]) + ', ' + esc(x[2]) + ', ' + esc(x[3]) + ' ' + esc(x[4]) + ', current term ends ' + esc(x[5]) + '.</p>';
     h += '<a class="cta" id="ar-cta" href="#signup" data-trade="' + esc(t) + '">Sign up for ' + esc(tl) + ' in ' + esc(R) + '</a>';
     out.innerHTML = h;
+    if (t + r !== shown) { shown = t + r; grid.classList.remove('upd'); void grid.offsetWidth; grid.classList.add('upd'); }
     var top = 0, k;
     for (k in D.d[t]) top = Math.max(top, D.d[t][k][0] || 0);
     tiles.forEach(function (b) {
@@ -559,20 +596,30 @@
 })();
 </script>
 <script>
-/* The one moving moment: when the sample phone first comes into view, its email fills in line by line, as it does
+/* When the sample phone first comes into view, its email fills in line by line, as it does
    when it lands. Classes only; nothing is hidden unless this runs; off for reduced motion. */
 (function () {
   var phone = document.querySelector('.phone');
   if (!phone || !('IntersectionObserver' in window) || !window.matchMedia) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   [].slice.call(phone.querySelectorAll('.em > *, .em-c > li')).forEach(function (e, i) {
-    e.style.setProperty('--d', (150 + i * 90) + 'ms');
+    e.style.setProperty('--d', (120 + i * 60) + 'ms');
   });
   document.documentElement.classList.add('anim');
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) { if (en.isIntersecting) { phone.classList.add('in'); io.disconnect(); } });
   }, { threshold: 0.3 });
   io.observe(phone);
+  /* Sections below the first screen fade up once as they arrive (site-plan-1207). Anything already on screen, or
+     reached by a link, is shown at once. */
+  var h = window.innerHeight, rv = [].slice.call(document.querySelectorAll('main > section:not(.sample)')).filter(function (s) {
+    return s.getBoundingClientRect().top > h;
+  });
+  rv.forEach(function (s) { s.classList.add('rv'); });
+  var io2 = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io2.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  rv.forEach(function (s) { io2.observe(s); });
 })();
 </script>
 <script>(function(){var t=document.getElementById('su-trade');document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#ar-cta');if(!a||!t)return;var v=a.getAttribute('data-trade');if(v&&v!=='all'){for(var i=0;i<t.options.length;i++){if(t.options[i].value===v){t.value=v;}}}});})();</script>

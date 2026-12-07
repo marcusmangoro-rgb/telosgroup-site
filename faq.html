@@ -51,8 +51,22 @@
   details:first-of-type { border-top: 1px solid var(--rule); }
   summary { cursor: pointer; list-style: none; padding: 18px 32px 18px 0; text-wrap: balance; color: var(--ink); font-weight: 600; position: relative; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 22px; color: var(--green); font-weight: 400; }
-  details[open] summary::after { content: "–"; }
+  /* Plus that turns into a minus: two bars, the upright one turns flat when open (site-plan-1207) */
+  summary::before, summary::after { content: ""; position: absolute; right: 5px; top: 50%; width: 13px; height: 2px; margin-top: -1px; border-radius: 1px; background: var(--green); }
+  summary::after { transform: rotate(90deg); }
+  details[open] summary::after { transform: rotate(0deg); }
+  summary:hover { color: var(--green); }
+  /* Answers open and close smoothly where the browser can animate to auto height; elsewhere they fade in */
+  @keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } }
+  @media (prefers-reduced-motion: no-preference) {
+    summary::after { transition: transform .22s cubic-bezier(.2, .7, .2, 1); }
+    details[open] > div { animation: faq-in .22s cubic-bezier(.2, .7, .2, 1); }
+    @supports (interpolate-size: allow-keywords) {
+      details { interpolate-size: allow-keywords; }
+      details::details-content { block-size: 0; overflow: clip; transition: block-size .22s cubic-bezier(.2, .7, .2, 1), content-visibility .22s allow-discrete; }
+      details[open]::details-content { block-size: auto; }
+    }
+  }
   details p { margin: 0 0 14px; max-width: 42em; }
   details > div { padding: 0 0 6px; }
   .ask { background: var(--wash); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; margin: 36px 0 48px; }
@@ -79,6 +93,20 @@
   .foot .fb img { width: 22px; height: 22px; }
   .legal { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 14px; font-size: 13px; }
   @media (max-width: 760px) { .foot { grid-template-columns: 1fr 1fr; } .foot > div:first-child { grid-column: 1 / -1; } }
+  /* Motion: the same on every page (site-plan-1207). Small and quick: 150 to 250ms, easing out, colour, opacity and
+     transform only, so nothing on the page moves position. All of it sits behind prefers-reduced-motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+    html { scroll-behavior: smooth; }
+    a, button, summary, select, input, textarea { transition: color .15s ease-out, background-color .15s ease-out, border-color .15s ease-out, box-shadow .15s ease-out, filter .15s ease-out, transform .15s ease-out, text-decoration-color .15s ease-out, outline-offset .15s ease-out; }
+    a:focus-visible, summary:focus-visible, button:focus-visible { outline-offset: 3px; }
+    .cta:hover { transform: translateY(-1px); box-shadow: 0 4px 12px -6px rgba(15, 40, 30, .45); }
+    .cta:active { transform: translateY(0) scale(.98); box-shadow: none; transition-duration: .08s; }
+  }
+  a:not(.cta):not(.brand):hover { text-decoration-color: transparent; }
+  .cta:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+  [id] { scroll-margin-top: 16px; }
 </style>
 <!--gen:jsonld-->
 <script type="application/ld+json">
@@ -415,6 +443,9 @@
     <p class="legal">© <!--gen:year-->2026<!--/gen:year--> Telos Group. Contains public sector information licensed under the Open Government Licence v3.0.</p>
   </div>
 </footer>
+<!-- Fetch a page of this site a moment before it is opened (hover or press), so the next page appears at once.
+     Fetch only: no scripts run and nothing is counted until the page is really opened. Skips the server's pages. -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"or":[{"href_matches":"/account*"},{"href_matches":"/f/*"},{"href_matches":"/t/*"},{"href_matches":"/fb/*"},{"href_matches":"/c/*"},{"href_matches":"/*.mp4*"}]}}]},"eagerness":"moderate"}]}</script>
 <script data-goatcounter="https://telosgroup.goatcounter.com/count" async src="/js/count.js"></script>
 </body>
 </html>
