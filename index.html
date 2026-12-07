@@ -276,6 +276,10 @@
     .anim main > section.rv.in { opacity: 1; transform: none; }
   }
   @media print { .anim main > section.rv { opacity: 1; transform: none; } }
+  /* Phone header (site-plan-1207): the three links stay on one line at 390px and below since Sign in was added */
+  .top nav { white-space: nowrap; }
+  @media (max-width: 480px) { .brand small { display: none; } .top nav a { margin-left: 2px; } }
+  @media (max-width: 350px) { .top nav a { font-size: 14px; padding: 12px 4px; } }
 </style>
 <!--gen:jsonld-->
 <script type="application/ld+json">
