@@ -58,6 +58,20 @@
   /* This week's figures: a still line in the hero (was a scrolling tape above the header until 15 Nov) */
   .week { margin: 22px 0 0; padding: 12px 0 0; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); max-width: 60ch; font-variant-numeric: tabular-nums; }
   .week b { color: var(--ink); font-weight: 600; }
+  /* Recent tenders (8 Dec): still by default, a row the visitor scrolls sideways by hand; no auto-scroll, no script.
+     Each item is trade, broad area and value band only, and links to the sign-up form. Filled by site_gen. */
+  .hero > div:first-child { min-width: 0; }
+  .recent { margin: 14px 0 0; max-width: 100%; }
+  .recent:not(:has(li)) { display: none; }
+  .recent-h { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+  .recent-row { list-style: none; margin: 0; padding: 0 0 8px; display: flex; gap: 8px; overflow-x: auto;
+    scroll-snap-type: x proximity; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .recent-row:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  .recent-row li { flex: 0 0 auto; scroll-snap-align: start; }
+  .recent-row a { display: block; padding: 6px 11px; border: 1px solid var(--rule); border-radius: 999px; background: var(--wash);
+    font-size: 14px; color: var(--body); text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .recent-row a b { color: var(--ink); font-weight: 600; }
+  .recent-row a:hover { border-color: var(--green); color: var(--ink); }
   header.top { border-bottom: 1px solid var(--rule); }
   header.top .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
   .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; font-size: 18px; }
@@ -295,6 +309,7 @@
       <p class="alt">Or write to <a href="mailto:mangoro@telosgroup.co.uk">mangoro@telosgroup.co.uk</a> with your trade and the area you cover. Marcus replies himself.</p>
       <p class="note">Already helping <!--gen:firm_count-->130+<!--/gen:firm_count--> firms across waste and recycling, cleaning, grounds, tree surgery and building maintenance.</p>
       <p class="week"><!--gen:ticker-->Week to 7 Dec  •  47 firms joined this week  •  163 new tenders in our trades this week  •  2,166 new contract awards recorded this week<!--/gen:ticker--></p>
+      <div class="recent"><!--gen:recent_tenders--><p class="recent-h" id="recent-h">Tenders advertised in our trades in the last 14 days</p><ul class="recent-row" tabindex="0" aria-labelledby="recent-h"><li><a href="/#signup"><b>Printing</b> · East Anglia · over £1m</a></li><li><a href="/#signup"><b>Playgrounds</b> · Inner London · over £1m</a></li><li><a href="/#signup"><b>Tree surgery</b> · Bedfordshire or Hertfordshire · £500k–£1m</a></li><li><a href="/#signup"><b>Building repairs and maintenance</b> · Leicestershire, Rutland or Northamptonshire · over £1m</a></li><li><a href="/#signup"><b>Scaffolding</b> · Derbyshire or Nottinghamshire · over £1m</a></li><li><a href="/#signup"><b>Building repairs and maintenance</b> · London · £50k–£100k</a></li><li><a href="/#signup"><b>Playgrounds</b> · East Anglia · £50k–£100k</a></li><li><a href="/#signup"><b>Dog warden and kennelling</b> · Derbyshire or Nottinghamshire · £100k–£250k</a></li><li><a href="/#signup"><b>Catering</b> · Birmingham and Black Country area · over £1m</a></li><li><a href="/#signup"><b>Cleaning</b> · Leicestershire, Rutland or Northamptonshire · £250k–£500k</a></li><li><a href="/#signup"><b>Void works</b> · North East · over £1m</a></li><li><a href="/#signup"><b>Demolition and asbestos</b> · London · over £1m</a></li><li><a href="/#signup"><b>Roofing</b> · West Midlands · £100k–£250k</a></li><li><a href="/#signup"><b>Cleaning</b> · South West · £25k–£50k</a></li><li><a href="/#signup"><b>Security guarding</b> · Northern Ireland · £100k–£250k</a></li><li><a href="/#signup"><b>Catering</b> · Birmingham and Black Country area · £250k–£500k</a></li><li><a href="/#signup"><b>Painting and decorating</b> · County Durham or Teesside · over £1m</a></li><li><a href="/#signup"><b>School and community transport</b> · Derbyshire or Nottinghamshire · over £1m</a></li><li><a href="/#signup"><b>Water hygiene</b> · Lancashire · over £1m</a></li><li><a href="/#signup"><b>Security systems</b> · Merseyside · £250k–£500k</a></li></ul><!--/gen:recent_tenders--></div>
     </div>
 
     <ol class="flow" aria-label="How it works">
@@ -417,13 +432,13 @@
   <section>
     <h2>Trades we cover</h2>
     <ul class="trades"><!--gen:trades_home-->
-      <li><b>Cleaning</b> Commercial cleaning, specialist cleaning, washroom hygiene, street cleansing, pest control, water hygiene, laundry and linen</li>
-      <li><b>Waste</b> Skip hire and waste collection, clinical and hazardous waste, confidential shredding, scrap metal, house clearances</li>
-      <li><b>Grounds</b> Grounds maintenance, tree surgery, gritting and hedge cutting, landscaping, fencing, playgrounds, conservation works</li>
-      <li><b>Building works</b> Repairs and maintenance, minor works, void works, roofing, windows and doors, decorating, flooring, kitchens and bathrooms, adaptations, retrofit, drainage, surfacing, scaffolding, demolition and asbestos</li>
-      <li><b>Building services</b> Gas and heating, electrical testing, mechanical, fire safety, lifts, CCTV and alarms, automatic doors, solar and heat pumps, street lighting, kitchen equipment</li>
-      <li><b>Transport</b> School transport, fleet servicing, courier, traffic management</li>
-      <li><b>Other services</b> Catering, security guarding, funeral services, dog warden, printing, interpreting, signage, event hire</li>
+      <li><b>Cleaning</b> Commercial cleaning, Specialist cleaning, Washroom hygiene, Street cleansing, Pest control, Water hygiene, Laundry and linen</li>
+      <li><b>Waste</b> Skip hire and waste collection, Clinical and hazardous waste, Confidential shredding, Scrap metal, House clearances</li>
+      <li><b>Grounds</b> Grounds maintenance, Tree surgery, Gritting and hedge cutting, Landscaping, Fencing, Playgrounds, Conservation works</li>
+      <li><b>Building works</b> Repairs and maintenance, Minor works, Void works, Roofing, Windows and doors, Decorating, Flooring, Kitchens and bathrooms, Adaptations, Retrofit, Drainage, Surfacing, Scaffolding, Demolition and asbestos</li>
+      <li><b>Building services</b> Gas and heating, Electrical testing, Mechanical, Fire safety, Lifts, CCTV and alarms, Automatic doors, Solar and heat pumps, Street lighting, Kitchen equipment</li>
+      <li><b>Transport</b> School transport, Fleet servicing, Courier, Traffic management</li>
+      <li><b>Other services</b> Catering, Security guarding, Funeral services, Dog warden, Printing, Interpreting, Signage, Event hire</li>
     <!--/gen:trades_home--></ul>
   </section>
 
