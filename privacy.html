@@ -63,6 +63,16 @@
   .top nav { white-space: nowrap; }
   @media (max-width: 480px) { .brand small { display: none; } .top nav a { margin-left: 2px; } }
   @media (max-width: 350px) { .top nav a { font-size: 14px; padding: 12px 4px; } }
+  /* 7 Dec: Sign up in the header, a small green button; Contact opens the contact form */
+  .top nav a.join { background: var(--green, #1f7355); color: #fff; border-radius: 6px; padding: 7px 12px; text-decoration: none; }
+  .top nav a.join:hover { filter: brightness(1.08); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .top nav a.join { color: #0d1a14; } }
+  @media (max-width: 480px) { .top nav a.join { padding: 6px 9px; } }
+  @media (max-width: 390px) { .top nav a { font-size: 14px; } .top nav a.join { padding: 5px 8px; } }
+  /* 8 Dec: four header links still fit on small phones (also covers the home page's .top .links rules) */
+  @media (max-width: 480px) { .top nav a, .top .links a { margin-left: 2px; } }
+  @media (max-width: 390px) { .top nav a, .top .links a { font-size: 14px; padding: 12px 4px; } .top nav a.join { padding: 5px 8px; margin-left: 4px; } }
+  @media (max-width: 374px) { header.top .wrap { padding-left: 12px; padding-right: 12px; } .brand { gap: 6px; font-size: 16px; } .brand img { width: 26px; height: 26px; } .top nav a, .top .links a { font-size: 13px; padding: 12px 3px; margin-left: 1px; } .top nav a.join { padding: 5px 7px; margin-left: 3px; } }
 </style>
 <!--gen:jsonld-->
 <script type="application/ld+json">
@@ -91,12 +101,12 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/"><img src="logo.svg" alt="" width="32" height="32"><span>Telos Group<small>Finding your work in the noise</small></span></a>
-    <nav><a href="faq.html">FAQ</a><a href="mailto:mangoro@telosgroup.co.uk">Contact</a><a href="/account/signin">Sign in</a></nav>
+    <nav><a href="faq.html">FAQ</a><a href="/contact.html">Contact</a><a href="/account/signin">Sign in</a><a class="join" href="/#signup">Sign up</a></nav>
   </div>
 </header>
 <main class="wrap">
   <h1>Privacy and how we use your details</h1>
-  <p class="updated">Last updated 7 December 2026</p>
+  <p class="updated">Last updated 8 December 2026</p>
 
   <h2>Who we are</h2>
   <p>Telos Group is run by Marcus Mangoro. Contact: <a href="mailto:mangoro@telosgroup.co.uk">mangoro@telosgroup.co.uk</a>.</p>
@@ -110,6 +120,9 @@
 
   <h2>The sign-up form</h2>
   <p>When you use the sign-up form on this site we keep what you type into it: your name, email address, firm name, trade, postcode or town, how far you travel, your typical job size and any message. We then send one email to that address asking you to confirm. Nothing else is sent, and you are not added to the Monday email, until you click the link in it. If nobody confirms within 72 hours, we delete what was typed and keep only a scrambled (hashed) form of the email address for up to 30 days, so the form can't be used to email the same address again and again. Our server also keeps a scrambled form of your internet address, only to stop automated abuse. Once you confirm, we use your details to set up your Monday email and keep them while you are on the list and for up to 12 months after the last contact. To see, correct or delete them, email <a href="mailto:mangoro@telosgroup.co.uk">mangoro@telosgroup.co.uk</a>.</p>
+
+  <h2>The contact form</h2>
+  <p>When you use the contact form on this site we keep what you type into it: your name, email address, firm name if you give it, and your message. We use it only to reply to you by email; it does not sign you up to anything. Our server also keeps a scrambled (hashed) form of your email address and internet address, only to stop automated abuse. We keep the message for up to 12 months after the last contact. To see, correct or delete it, email <a href="mailto:mangoro@telosgroup.co.uk">mangoro@telosgroup.co.uk</a>.</p>
 
   <h2>Reading your website</h2>
   <p>When a firm asks to be added to the Monday email, we may read its public website to set up its list: the services it offers, where it is based and the areas it covers. We only read pages anyone can see, and we tell you what we've set up so you can correct it.</p>
@@ -151,7 +164,6 @@
      - Postal / registered address: [street, town, postcode] (a virtual office address is fine)
      - ICO registration number: [ZA/ZB........] (ico.org.uk register)
      - VAT number: [GB.........] only if and when VAT-registered
-     - Phone number: [optional; a mobile that goes to voicemail is fine] with hours, e.g. "evenings and Saturdays"
      - A photo of you for the "Who's behind it" section, and a LinkedIn link if you are happy to share it
      - Terms of use page (short): what the email is, that tender details come from public notices and should be
        checked on the notice itself before bidding, and that we are not liable for missed deadlines -->

@@ -200,6 +200,8 @@
   .area-pick input { width: 7.5em; text-transform: uppercase; }
   .area-pick select:focus-visible, .area-pick input:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
   .ap-pc { grid-column: 1 / -1; }
+  .ap-several { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 15px !important; color: var(--body) !important; cursor: pointer; min-height: 32px; }
+  .area-pick .ap-several input { display: inline-block; width: 18px; height: 18px; margin: 0; accent-color: var(--green); text-transform: none; }
   .ap-note { grid-column: 1 / -1; margin: -4px 0 0; font-size: 14px; color: var(--body); min-height: 1.4em; }
   .area-map { grid-area: map; }
   .tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
@@ -248,6 +250,16 @@
   .top nav { white-space: nowrap; }
   @media (max-width: 480px) { .brand small { display: none; } .top nav a { margin-left: 2px; } }
   @media (max-width: 350px) { .top nav a { font-size: 14px; padding: 12px 4px; } }
+  /* 7 Dec: Sign up in the header, a small green button; Contact opens the contact form */
+  .top nav a.join { background: var(--green, #1f7355); color: #fff; border-radius: 6px; padding: 7px 12px; text-decoration: none; }
+  .top nav a.join:hover { filter: brightness(1.08); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .top nav a.join { color: #0d1a14; } }
+  @media (max-width: 480px) { .top nav a.join { padding: 6px 9px; } }
+  @media (max-width: 390px) { .top nav a { font-size: 14px; } .top nav a.join { padding: 5px 8px; } }
+  /* 8 Dec: four header links still fit on small phones (also covers the home page's .top .links rules) */
+  @media (max-width: 480px) { .top nav a, .top .links a { margin-left: 2px; } }
+  @media (max-width: 390px) { .top nav a, .top .links a { font-size: 14px; padding: 12px 4px; } .top nav a.join { padding: 5px 8px; margin-left: 4px; } }
+  @media (max-width: 374px) { header.top .wrap { padding-left: 12px; padding-right: 12px; } .brand { gap: 6px; font-size: 16px; } .brand img { width: 26px; height: 26px; } .top nav a, .top .links a { font-size: 13px; padding: 12px 3px; margin-left: 1px; } .top nav a.join { padding: 5px 7px; margin-left: 3px; } }
 </style>
 <!--gen:jsonld-->
 <script type="application/ld+json">
@@ -270,7 +282,7 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/"><img src="logo.svg" alt="" width="32" height="32"><span>Telos Group<small>Finding your work in the noise</small></span></a>
-    <nav class="links"><a href="faq.html">FAQ</a><a class="contact" href="mailto:mangoro@telosgroup.co.uk">Contact</a><a href="/account/signin">Sign in</a></nav>
+    <nav class="links"><a href="faq.html">FAQ</a><a class="contact" href="/contact.html">Contact</a><a href="/account/signin">Sign in</a><a class="join" href="/#signup">Sign up</a></nav>
   </div>
 </header>
 
@@ -405,13 +417,13 @@
   <section>
     <h2>Trades we cover</h2>
     <ul class="trades"><!--gen:trades_home-->
-      <li><b>Cleaning</b> commercial cleaning, specialist cleaning, washroom hygiene, street cleansing, pest control, water hygiene, laundry and linen</li>
-      <li><b>Waste</b> skip hire and waste collection, clinical and hazardous waste, confidential shredding, scrap metal, house clearances</li>
-      <li><b>Grounds</b> grounds maintenance, tree surgery, gritting and hedge cutting, landscaping, fencing, playgrounds, conservation works</li>
-      <li><b>Building works</b> repairs and maintenance, minor works, void works, roofing, windows and doors, decorating, flooring, kitchens and bathrooms, adaptations, retrofit, drainage, surfacing, scaffolding, demolition and asbestos</li>
-      <li><b>Building services</b> gas and heating, electrical testing, mechanical, fire safety, lifts, CCTV and alarms, automatic doors, solar and heat pumps, street lighting, kitchen equipment</li>
-      <li><b>Transport</b> school transport, fleet servicing, courier, traffic management</li>
-      <li><b>Other services</b> catering, security guarding, funeral services, dog warden, printing, interpreting, signage, event hire</li>
+      <li><b>Cleaning</b> Commercial cleaning, specialist cleaning, washroom hygiene, street cleansing, pest control, water hygiene, laundry and linen</li>
+      <li><b>Waste</b> Skip hire and waste collection, clinical and hazardous waste, confidential shredding, scrap metal, house clearances</li>
+      <li><b>Grounds</b> Grounds maintenance, tree surgery, gritting and hedge cutting, landscaping, fencing, playgrounds, conservation works</li>
+      <li><b>Building works</b> Repairs and maintenance, minor works, void works, roofing, windows and doors, decorating, flooring, kitchens and bathrooms, adaptations, retrofit, drainage, surfacing, scaffolding, demolition and asbestos</li>
+      <li><b>Building services</b> Gas and heating, electrical testing, mechanical, fire safety, lifts, CCTV and alarms, automatic doors, solar and heat pumps, street lighting, kitchen equipment</li>
+      <li><b>Transport</b> School transport, fleet servicing, courier, traffic management</li>
+      <li><b>Other services</b> Catering, security guarding, funeral services, dog warden, printing, interpreting, signage, event hire</li>
     <!--/gen:trades_home--></ul>
   </section>
 
@@ -472,7 +484,6 @@
      - Postal / registered address: [street, town, postcode] (a virtual office address is fine)
      - ICO registration number: [ZA/ZB........] (ico.org.uk register)
      - VAT number: [GB.........] only if and when VAT-registered
-     - Phone number: [optional; a mobile that goes to voicemail is fine] with hours, e.g. "evenings and Saturdays"
      - A photo of you for the "Who's behind it" section, and a LinkedIn link if you are happy to share it
      - Terms of use page (short): what the email is, that tender details come from public notices and should be
        checked on the notice itself before bidding, and that we are not liable for missed deadlines -->
@@ -521,15 +532,59 @@
       '\nSize of job we usually go for: \n';
     return 'mailto:' + D.c + '?subject=' + encodeURIComponent('Monday email: ' + T + ', ' + D.r[r][0]) + '&body=' + encodeURIComponent(body);
   }
+  /* 8 Dec: several regions at once. Ready-made groups sit at the end of the region list; "Choose several regions"
+     lets a visitor tap squares to add or remove them. The counts for the chosen regions are added up (each contract is
+     counted in one region only); a region with too few to show is left out and the result says so. */
+  var ALL = Object.keys(D.r), G = {}, custom = [];
+  [['g:uk', 'The whole UK', 'the whole UK', ALL],
+   ['g:eng', 'All of England', 'England', ['UKC', 'UKD', 'UKE', 'UKF', 'UKG', 'UKH', 'UKI', 'UKJ', 'UKK']],
+   ['g:north', 'The North of England', 'the North of England', ['UKC', 'UKD', 'UKE']],
+   ['g:mid', 'The Midlands', 'the Midlands', ['UKF', 'UKG']],
+   ['g:lse', 'London and the South East', 'London and the South East', ['UKI', 'UKJ']],
+   ['g:south', 'The South and East of England', 'the South and East of England', ['UKH', 'UKI', 'UKJ', 'UKK']]
+  ].forEach(function (g) { G[g[0]] = {label: g[1], name: g[2], rs: g[3].filter(function (k) { return D.r[k]; })}; });
+  var og = document.createElement('optgroup'), copt = document.createElement('option');
+  og.label = 'Several regions';
+  Object.keys(G).forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = G[v].label; og.appendChild(o); });
+  copt.value = 'g:custom'; copt.textContent = 'Your choice of regions';
+  rs.appendChild(og);
+  var sev = document.createElement('label'), cb = document.createElement('input');
+  sev.className = 'ap-several'; cb.type = 'checkbox'; cb.id = 'ap-several';
+  sev.appendChild(cb); sev.appendChild(document.createTextNode('Pick several regions on the map'));
+  rs.parentNode.parentNode.insertBefore(sev, rs.parentNode.nextSibling);
+  function names(ks) {
+    var n = ks.map(function (k) { return D.r[k][1]; });
+    if (n.length > 3) return n.length + ' regions';
+    return n.length < 2 ? n[0] : n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1];
+  }
+  function current() {
+    var v = rs.value;
+    if (v === 'g:custom') return {name: names(custom), rs: custom.slice()};
+    if (G[v]) return {name: G[v].name, rs: G[v].rs.slice()};
+    return {name: D.r[v][1], rs: [v], one: v};
+  }
+  function sum(t, ks) {
+    var a = 0, b = 0, few = false, ex = null, top = -1;
+    ks.forEach(function (k) {
+      var d = D.d[t][k];
+      if (!d || !d[0]) few = true;
+      if (!d) return;
+      a += d[0] || 0; b += d[1] || 0;
+      if (d[2] && (d[0] || 0) > top) { top = d[0] || 0; ex = d[2]; }
+    });
+    return {d: [a, b, ex], few: few};
+  }
   function render() {
-    var t = ts.value, r = rs.value, d = D.d[t][r], T = D.t[t], tl = T[0].toLowerCase(), R = D.r[r][1];
+    var t = ts.value, c = current(), T = D.t[t], tl = T[0].toLowerCase(), R = c.name,
+        s = c.one ? {d: D.d[t][c.one], few: false} : sum(t, c.rs), d = s.d;
     var h = '<h3 class="ar-h">' + esc(T[0]) + ' in ' + esc(R) + '</h3>';
     if (d[0]) h += '<p class="ar-n"><b>' + fmt(d[0]) + '</b> ' + esc(T[1]) + ' here have a current term ending in the next ' + D.m + ' months.</p>';
-    if (d[1]) h += '<p class="ar-n"><b>' + fmt(d[1]) + '</b> new ' + esc(tl) + ' tenders were advertised here in the last ' + D.l + ' days.</p>';
+    if (d[1]) h += '<p class="ar-n"><b>' + fmt(d[1]) + '</b> new ' + esc(T[2] ? T[2] + ' ' : '') + 'tenders were advertised here in the last ' + D.l + ' days.</p>';
+    if (s.few && (d[0] || d[1])) h += '<p class="ar-few">Regions where we hold too few to show a fair count are left out of these numbers.</p>';
     if (!d[0] && !d[1]) h += '<p class="ar-few">We hold too few ' + esc(T[1]) + " here to show a fair count. Use the sign-up form below with your town and we'll check the area around you.</p>";
     var x = d[2];
     if (x) h += '<p class="ar-ex">One of the contracts: ' + esc(lf(x[0])) + ' in ' + esc(x[1]) + ', ' + esc(x[2]) + ', ' + esc(x[3]) + ' ' + esc(x[4]) + ', current term ends ' + esc(x[5]) + '.</p>';
-    h += '<a class="cta" id="ar-cta" href="#signup" data-trade="' + esc(t) + '">Sign up for ' + esc(tl) + ' in ' + esc(R) + '</a>';
+    h += '<a class="cta" id="ar-cta" href="#signup" data-trade="' + esc(t) + '">Sign up for ' + esc(T[3] || tl) + ' in ' + esc(R) + '</a>';
     out.innerHTML = h;
     var top = 0, k;
     for (k in D.d[t]) top = Math.max(top, D.d[t][k][0] || 0);
@@ -538,17 +593,28 @@
       b.className = 'tile ' + (!n ? 's0' : f < 0.25 ? 's1' : f < 0.5 ? 's2' : f < 0.75 ? 's3' : 's4');
       b.querySelector('.tc').textContent = n ? fmt(n) : 'few';
       b.setAttribute('aria-label', D.r[k][0] + ': ' + (n ? fmt(n) + ' contracts' : 'too few to show'));
-      b.setAttribute('aria-pressed', k === r ? 'true' : 'false');
+      b.setAttribute('aria-pressed', c.rs.indexOf(k) >= 0 ? 'true' : 'false');
     });
   }
-  function region(r) { typed = ''; note.textContent = ''; rs.value = r; render(); }
+  function plain() { cb.checked = false; if (copt.parentNode) copt.parentNode.removeChild(copt); }
+  function region(r) { typed = ''; note.textContent = ''; if (r !== 'g:custom') plain(); rs.value = r; render(); }
+  function several() {
+    if (cb.checked) { custom = current().rs; rs.insertBefore(copt, og); rs.value = 'g:custom'; typed = ''; note.textContent = ''; render(); }
+    else region(custom[0] || ALL[0]);
+  }
+  function tap(k) {
+    if (!cb.checked) return region(k);
+    var i = custom.indexOf(k);
+    if (i >= 0) { if (custom.length > 1) custom.splice(i, 1); } else custom.push(k);
+    rs.value = 'g:custom'; render();
+  }
   function lookup(final) {
     var v = pc.value.toUpperCase().replace(/\s+/g, ' ').trim(), m = v.match(/^([A-Z]{1,2})(\d|$|\s)/);
     if (!v) { note.textContent = ''; return; }
     if (!m || (!final && !/\d/.test(v))) { if (final) note.textContent = "That doesn't look like a postcode. Try the first part, like ME15, or pick your region."; return; }
     var rr = D.pc[m[1]];
     if (!rr) { note.textContent = "We don't know the postcode area " + m[1] + '. Pick your region from the list instead.'; return; }
-    typed = v; rs.value = rr[0]; render();
+    typed = v; plain(); rs.value = rr[0]; render();
     note.textContent = rr.length > 1
       ? m[1] + ' covers ' + rr.map(function (x) { return D.r[x][1]; }).join(' and ') + '. Showing ' + D.r[rr[0]][1] + '; pick the other region above if that suits you better.'
       : m[1] + ' is in ' + D.r[rr[0]][1] + '.';
@@ -558,7 +624,8 @@
   pc.addEventListener('input', function () { lookup(false); });
   pc.addEventListener('change', function () { lookup(true); });
   pc.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); lookup(true); } });
-  tiles.forEach(function (b) { b.addEventListener('click', function () { region(b.getAttribute('data-r')); }); });
+  cb.addEventListener('change', several);
+  tiles.forEach(function (b) { b.addEventListener('click', function () { tap(b.getAttribute('data-r')); }); });
   pick.hidden = false;
 })();
 </script>
