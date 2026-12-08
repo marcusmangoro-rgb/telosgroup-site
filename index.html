@@ -51,27 +51,59 @@
   a { color: var(--green); }
   a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
   .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-  /* One moving moment only (site-pro, 15 Nov): the sample email fills in once when it comes into view. Turned on
-     by the script at the end; never with reduced motion; everything is visible without JavaScript. */
+  /* Moving parts (site-pro, 15 Nov; tape added 8 Dec at Marcus's ask): the sample email fills in once when it comes
+     into view, and the recent-tenders tape below. Turned on by the script at the end; never with reduced motion;
+     everything is visible without JavaScript. */
   .anim .phone .em > *, .anim .phone .em-c > li { opacity: 0; transform: translateY(6px); transition: opacity .4s ease, transform .4s ease; transition-delay: var(--d, 0ms); }
   .anim .phone.in .em > *, .anim .phone.in .em-c > li { opacity: 1; transform: none; }
   /* This week's figures: a still line in the hero (was a scrolling tape above the header until 15 Nov) */
   .week { margin: 22px 0 0; padding: 12px 0 0; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); max-width: 60ch; font-variant-numeric: tabular-nums; }
   .week b { color: var(--ink); font-weight: 600; }
-  /* Recent tenders (8 Dec): still by default, a row the visitor scrolls sideways by hand; no auto-scroll, no script.
-     Each item is trade, broad area and value band only, and links to the sign-up form. Filled by site_gen. */
+  /* Recent tenders tape (8 Dec): a dark band whose list moves slowly right to left like a market ticker. Pure CSS, no
+     script: site_gen writes the list twice (the copy aria-hidden, links out of the tab order) and sets --tape-s from the
+     text length so the speed stays readable. Hover pauses it; keyboard focus inside it, or reduced motion, turns it
+     into a still row the visitor scrolls sideways. Each item is trade, broad area and value band only, linking to the
+     sign-up form. */
   .hero > div:first-child { min-width: 0; }
   .recent { margin: 14px 0 0; max-width: 100%; }
   .recent:not(:has(li)) { display: none; }
   .recent-h { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
-  .recent-row { list-style: none; margin: 0; padding: 0 0 8px; display: flex; gap: 8px; overflow-x: auto;
-    scroll-snap-type: x proximity; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
-  .recent-row:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-  .recent-row li { flex: 0 0 auto; scroll-snap-align: start; }
-  .recent-row a { display: block; padding: 6px 11px; border: 1px solid var(--rule); border-radius: 999px; background: var(--wash);
-    font-size: 14px; color: var(--body); text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .recent-row a b { color: var(--ink); font-weight: 600; }
-  .recent-row a:hover { border-color: var(--green); color: var(--ink); }
+  .tape { --tape-bg: #17202a; --tape-ink: #f1f4f7; --tape-area: #b4bfcb; --tape-dim: #8693a2; --tape-up: #5fd0a2;
+    position: relative; display: flex; align-items: stretch; background: var(--tape-bg); border-radius: 8px;
+    overflow: hidden; font-size: 14px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .tape-tag { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; padding: 0 10px 0 12px; z-index: 1;
+    background: var(--tape-bg); color: var(--tape-up); font-size: 11px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; box-shadow: 8px 0 10px -4px var(--tape-bg); }
+  .tape-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--tape-up); }
+  .tape-view { flex: 1 1 auto; min-width: 0; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 28px), transparent); }
+  .tape-track { display: flex; width: max-content; animation: tape var(--tape-s, 90s) linear infinite; }
+  .tape:hover .tape-track { animation-play-state: paused; }
+  .tape-list { display: flex; list-style: none; margin: 0; padding: 0; }
+  .tape-list li { flex: 0 0 auto; display: flex; align-items: center; }
+  .tape-list li::after { content: ""; width: 1px; height: 14px; background: var(--tape-dim); margin: 0 4px; }
+  .tape-list a { display: block; padding: 11px 14px; color: var(--tape-area); text-decoration: none; white-space: nowrap; }
+  .tape-list a b { color: var(--tape-ink); font-weight: 600; }
+  .tape-sep { color: var(--tape-dim); }
+  .tape-v { color: var(--tape-up); font-weight: 600; }
+  .tape-list a:hover b, .tape-list a:focus-visible b { text-decoration: underline; text-underline-offset: 3px; }
+  .tape-list a:focus-visible { outline: 2px solid var(--tape-up); outline-offset: -4px; border-radius: 4px;
+    background: rgba(95, 208, 162, .14); }
+  @keyframes tape { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  /* Still row: keyboard focus inside the band, or reduced motion. The copy goes, and the row scrolls by hand. */
+  .tape:focus-within .tape-track { animation: none; }
+  .tape:focus-within .tape-list[aria-hidden] { display: none; }
+  .tape:focus-within .tape-view { overflow-x: auto; }
+  @media (prefers-reduced-motion: reduce) {
+    .tape-track { animation: none; }
+    .tape-list[aria-hidden] { display: none; }
+    .tape-view { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+      scrollbar-color: var(--tape-dim) transparent; }
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .tape { --tape-bg: #1c2631; border: 1px solid #2e3a47; }
+  }
   header.top { border-bottom: 1px solid var(--rule); }
   header.top .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
   .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; font-size: 18px; }
@@ -307,9 +339,9 @@
       <p class="lede">Public buyers post thousands of tenders a week, and most won't suit you. We find the ones that match your trade, your area and the size of job you go for.</p>
       <a class="cta" href="#signup">Get your tender email</a>
       <p class="alt">Or write to <a href="mailto:mangoro@telosgroup.co.uk">mangoro@telosgroup.co.uk</a> with your trade and the area you cover. Marcus replies himself.</p>
-      <p class="note">Already helping <!--gen:firm_count-->130+<!--/gen:firm_count--> firms across waste and recycling, cleaning, grounds, tree surgery and building maintenance.</p>
+      <p class="note">Already helping <!--gen:firm_count-->over 150<!--/gen:firm_count--> firms across waste and recycling, cleaning, grounds, tree surgery and building maintenance.</p>
       <p class="week"><!--gen:ticker-->Week to 8 Dec  •  47 firms joined this week  •  167 new tenders in our trades this week  •  1,989 new contract awards recorded this week<!--/gen:ticker--></p>
-      <div class="recent"><!--gen:recent_tenders--><p class="recent-h" id="recent-h">Tenders advertised in our trades in the last 14 days</p><ul class="recent-row" tabindex="0" aria-labelledby="recent-h"><li><a href="/#signup"><b>Printing</b> · East Anglia · over £1m</a></li><li><a href="/#signup"><b>Playgrounds</b> · Inner London · over £1m</a></li><li><a href="/#signup"><b>Tree surgery</b> · Bedfordshire or Hertfordshire · £500k–£1m</a></li><li><a href="/#signup"><b>Building repairs and maintenance</b> · Leicestershire, Rutland or Northamptonshire · over £1m</a></li><li><a href="/#signup"><b>Scaffolding</b> · Derbyshire or Nottinghamshire · over £1m</a></li><li><a href="/#signup"><b>Building repairs and maintenance</b> · London · £50k–£100k</a></li><li><a href="/#signup"><b>Playgrounds</b> · East Anglia · £50k–£100k</a></li><li><a href="/#signup"><b>Dog warden and kennelling</b> · Derbyshire or Nottinghamshire · £100k–£250k</a></li><li><a href="/#signup"><b>Catering</b> · Birmingham and Black Country area · over £1m</a></li><li><a href="/#signup"><b>Cleaning</b> · Leicestershire, Rutland or Northamptonshire · £250k–£500k</a></li><li><a href="/#signup"><b>Void works</b> · North East · over £1m</a></li><li><a href="/#signup"><b>Demolition and asbestos</b> · London · over £1m</a></li><li><a href="/#signup"><b>Roofing</b> · West Midlands · £100k–£250k</a></li><li><a href="/#signup"><b>Cleaning</b> · South West · £25k–£50k</a></li><li><a href="/#signup"><b>Security guarding</b> · Northern Ireland · £100k–£250k</a></li><li><a href="/#signup"><b>Catering</b> · Birmingham and Black Country area · £250k–£500k</a></li><li><a href="/#signup"><b>Painting and decorating</b> · County Durham or Teesside · over £1m</a></li><li><a href="/#signup"><b>School and community transport</b> · Derbyshire or Nottinghamshire · over £1m</a></li><li><a href="/#signup"><b>Water hygiene</b> · Lancashire · over £1m</a></li><li><a href="/#signup"><b>Security systems</b> · Merseyside · £250k–£500k</a></li></ul><!--/gen:recent_tenders--></div>
+      <div class="recent"><!--gen:recent_tenders--><p class="recent-h" aria-hidden="true">Tenders advertised in our trades in the last 14 days</p><div class="tape" role="region" aria-label="Tenders advertised in our trades in the last 14 days" style="--tape-s:123s"><span class="tape-tag" aria-hidden="true">New</span><div class="tape-view"><div class="tape-track"><ul class="tape-list"><li><a href="/#signup"><b>Printing</b><span class="tape-sep"> · </span><span class="tape-a">East Anglia</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup"><b>Playgrounds</b><span class="tape-sep"> · </span><span class="tape-a">Inner London</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup"><b>Tree surgery</b><span class="tape-sep"> · </span><span class="tape-a">Bedfordshire or Hertfordshire</span><span class="tape-sep"> · </span><span class="tape-v">£500k–£1m</span></a></li><li><a href="/#signup"><b>Building repairs and maintenance</b><span class="tape-sep"> · </span><span class="tape-a">Leicestershire, Rutland or Northamptonshire</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup"><b>Scaffolding</b><span class="tape-sep"> · </span><span class="tape-a">Derbyshire or Nottinghamshire</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup"><b>Building repairs and maintenance</b><span class="tape-sep"> · </span><span class="tape-a">London</span><span class="tape-sep"> · </span><span class="tape-v">£50k–£100k</span></a></li><li><a href="/#signup"><b>Playgrounds</b><span class="tape-sep"> · </span><span class="tape-a">East Anglia</span><span class="tape-sep"> · </span><span class="tape-v">£50k–£100k</span></a></li><li><a href="/#signup"><b>Dog warden and kennelling</b><span class="tape-sep"> · </span><span class="tape-a">Derbyshire or Nottinghamshire</span><span class="tape-sep"> · </span><span class="tape-v">£100k–£250k</span></a></li><li><a href="/#signup"><b>Catering</b><span class="tape-sep"> · </span><span class="tape-a">Birmingham and Black Country area</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup"><b>Cleaning</b><span class="tape-sep"> · </span><span class="tape-a">Leicestershire, Rutland or Northamptonshire</span><span class="tape-sep"> · </span><span class="tape-v">£250k–£500k</span></a></li><li><a href="/#signup"><b>Void works</b><span class="tape-sep"> · </span><span class="tape-a">North East</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup"><b>Demolition and asbestos</b><span class="tape-sep"> · </span><span class="tape-a">London</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup"><b>Roofing</b><span class="tape-sep"> · </span><span class="tape-a">West Midlands</span><span class="tape-sep"> · </span><span class="tape-v">£100k–£250k</span></a></li><li><a href="/#signup"><b>Cleaning</b><span class="tape-sep"> · </span><span class="tape-a">South West</span><span class="tape-sep"> · </span><span class="tape-v">£25k–£50k</span></a></li><li><a href="/#signup"><b>Security guarding</b><span class="tape-sep"> · </span><span class="tape-a">Northern Ireland</span><span class="tape-sep"> · </span><span class="tape-v">£100k–£250k</span></a></li><li><a href="/#signup"><b>Catering</b><span class="tape-sep"> · </span><span class="tape-a">Birmingham and Black Country area</span><span class="tape-sep"> · </span><span class="tape-v">£250k–£500k</span></a></li><li><a href="/#signup"><b>Painting and decorating</b><span class="tape-sep"> · </span><span class="tape-a">County Durham or Teesside</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup"><b>School and community transport</b><span class="tape-sep"> · </span><span class="tape-a">Derbyshire or Nottinghamshire</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup"><b>Water hygiene</b><span class="tape-sep"> · </span><span class="tape-a">Lancashire</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup"><b>Security systems</b><span class="tape-sep"> · </span><span class="tape-a">Merseyside</span><span class="tape-sep"> · </span><span class="tape-v">£250k–£500k</span></a></li></ul><ul class="tape-list" aria-hidden="true"><li><a href="/#signup" tabindex="-1"><b>Printing</b><span class="tape-sep"> · </span><span class="tape-a">East Anglia</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>Playgrounds</b><span class="tape-sep"> · </span><span class="tape-a">Inner London</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>Tree surgery</b><span class="tape-sep"> · </span><span class="tape-a">Bedfordshire or Hertfordshire</span><span class="tape-sep"> · </span><span class="tape-v">£500k–£1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>Building repairs and maintenance</b><span class="tape-sep"> · </span><span class="tape-a">Leicestershire, Rutland or Northamptonshire</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>Scaffolding</b><span class="tape-sep"> · </span><span class="tape-a">Derbyshire or Nottinghamshire</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>Building repairs and maintenance</b><span class="tape-sep"> · </span><span class="tape-a">London</span><span class="tape-sep"> · </span><span class="tape-v">£50k–£100k</span></a></li><li><a href="/#signup" tabindex="-1"><b>Playgrounds</b><span class="tape-sep"> · </span><span class="tape-a">East Anglia</span><span class="tape-sep"> · </span><span class="tape-v">£50k–£100k</span></a></li><li><a href="/#signup" tabindex="-1"><b>Dog warden and kennelling</b><span class="tape-sep"> · </span><span class="tape-a">Derbyshire or Nottinghamshire</span><span class="tape-sep"> · </span><span class="tape-v">£100k–£250k</span></a></li><li><a href="/#signup" tabindex="-1"><b>Catering</b><span class="tape-sep"> · </span><span class="tape-a">Birmingham and Black Country area</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>Cleaning</b><span class="tape-sep"> · </span><span class="tape-a">Leicestershire, Rutland or Northamptonshire</span><span class="tape-sep"> · </span><span class="tape-v">£250k–£500k</span></a></li><li><a href="/#signup" tabindex="-1"><b>Void works</b><span class="tape-sep"> · </span><span class="tape-a">North East</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>Demolition and asbestos</b><span class="tape-sep"> · </span><span class="tape-a">London</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>Roofing</b><span class="tape-sep"> · </span><span class="tape-a">West Midlands</span><span class="tape-sep"> · </span><span class="tape-v">£100k–£250k</span></a></li><li><a href="/#signup" tabindex="-1"><b>Cleaning</b><span class="tape-sep"> · </span><span class="tape-a">South West</span><span class="tape-sep"> · </span><span class="tape-v">£25k–£50k</span></a></li><li><a href="/#signup" tabindex="-1"><b>Security guarding</b><span class="tape-sep"> · </span><span class="tape-a">Northern Ireland</span><span class="tape-sep"> · </span><span class="tape-v">£100k–£250k</span></a></li><li><a href="/#signup" tabindex="-1"><b>Catering</b><span class="tape-sep"> · </span><span class="tape-a">Birmingham and Black Country area</span><span class="tape-sep"> · </span><span class="tape-v">£250k–£500k</span></a></li><li><a href="/#signup" tabindex="-1"><b>Painting and decorating</b><span class="tape-sep"> · </span><span class="tape-a">County Durham or Teesside</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>School and community transport</b><span class="tape-sep"> · </span><span class="tape-a">Derbyshire or Nottinghamshire</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>Water hygiene</b><span class="tape-sep"> · </span><span class="tape-a">Lancashire</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>Security systems</b><span class="tape-sep"> · </span><span class="tape-a">Merseyside</span><span class="tape-sep"> · </span><span class="tape-v">£250k–£500k</span></a></li></ul></div></div></div><!--/gen:recent_tenders--></div>
     </div>
 
     <ol class="flow" aria-label="How it works">
@@ -424,8 +456,8 @@
   <section class="video">
     <h2>See it in 20 seconds</h2>
     <video controls playsinline preload="none" poster="telos-video-poster.jpg" width="1920" height="1080">
-      <source src="telos-video.mp4?v=130" type="video/mp4">
-      Your browser can't play this video. <a href="telos-video.mp4?v=130">Download it instead</a>.
+      <source src="telos-video.mp4?v=150" type="video/mp4">
+      Your browser can't play this video. <a href="telos-video.mp4?v=150">Download it instead</a>.
     </video>
   </section>
 
