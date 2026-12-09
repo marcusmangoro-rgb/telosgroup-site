@@ -56,9 +56,39 @@
      everything is visible without JavaScript. */
   .anim .phone .em > *, .anim .phone .em-c > li { opacity: 0; transform: translateY(6px); transition: opacity .4s ease, transform .4s ease; transition-delay: var(--d, 0ms); }
   .anim .phone.in .em > *, .anim .phone.in .em-c > li { opacity: 1; transform: none; }
-  /* This week's figures: a still line in the hero (was a scrolling tape above the header until 15 Nov) */
-  .week { margin: 22px 0 0; padding: 12px 0 0; border-top: 1px solid var(--rule); font-size: 14px; color: var(--muted); max-width: 60ch; font-variant-numeric: tabular-nums; }
-  .week b { color: var(--ink); font-weight: 600; }
+  /* This week's figures (9 Dec, Marcus: "full-width ticker"): an edge-to-edge band under the header. Without script
+     it is the plain generated line; the script below splits it into figures, puts the date in the tag, and only when
+     the figures do not fit on one line (phones) moves them slowly right to left. Never moves with reduced motion: the
+     figures wrap and stack instead. The marked ticker text is written by site_gen/refresh_site.py. */
+  .weekband { background: var(--wash); border-bottom: 1px solid var(--rule); color: var(--body); font-size: 15px;
+    line-height: 1.45; font-variant-numeric: tabular-nums; }
+  .wb-in { max-width: 980px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 16px; }
+  .wb-tag { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; color: var(--green); font-size: 12px;
+    font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+  .wb-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+  .wb-tag:empty { display: none; }
+  .wb-view { flex: 1 1 auto; min-width: 0; }
+  .wb-text { margin: 0; }
+  .wb-track { display: flex; }
+  .wb-list { display: flex; flex-wrap: wrap; row-gap: 2px; list-style: none; margin: 0; padding: 0; }
+  .wb-list li { display: flex; align-items: center; white-space: nowrap; }
+  .wb-list li + li::before, .weekband.run .wb-list li::before { content: ""; width: 1px; height: 14px;
+    background: var(--muted); opacity: .5; margin: 0 16px; }
+  .wb-list b { color: var(--ink); font-weight: 700; margin-right: .3em; }
+  .weekband.run .wb-view { overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 24px), transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 24px), transparent); }
+  .weekband.run .wb-track { width: max-content; animation: wb var(--wb-s, 30s) linear infinite; }
+  .weekband.run .wb-list, .weekband.measure .wb-list { flex-wrap: nowrap; }
+  .weekband.run:hover .wb-track, .weekband.run:focus-within .wb-track { animation-play-state: paused; }
+  @keyframes wb { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .weekband.run .wb-track { animation: none; } }
+  @media (max-width: 760px) {
+    .weekband:not(.run):not(.measure) .wb-in { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .weekband:not(.run):not(.measure) .wb-list { flex-direction: column; }
+    .weekband:not(.run):not(.measure) .wb-list li + li::before { display: none; }
+    .wb-in { gap: 12px; }
+  }
   /* Recent tenders tape (8 Dec): a dark band whose list moves slowly right to left like a market ticker. Pure CSS, no
      script: site_gen writes the list twice (the copy aria-hidden, links out of the tab order) and sets --tape-s from the
      text length so the speed stays readable. Hover pauses it; keyboard focus inside it, or reduced motion, turns it
@@ -331,6 +361,9 @@
     <nav class="links"><a href="faq.html">FAQ</a><a class="contact" href="/contact.html">Contact</a><a href="/account/signin">Sign in</a><a class="join" href="/#signup">Sign up</a></nav>
   </div>
 </header>
+<div class="weekband" role="region" aria-label="This week's figures">
+  <div class="wb-in"><span class="wb-tag"></span><div class="wb-view"><p class="wb-text"><!--gen:ticker-->Week to 8 Dec  •  47 firms joined this week  •  167 new tenders in our trades this week  •  1,989 new contract awards recorded this week<!--/gen:ticker--></p></div></div>
+</div>
 
 <main class="wrap">
   <div class="hero">
@@ -340,7 +373,6 @@
       <a class="cta" href="#signup">Get your tender email</a>
       <p class="alt">Or write to <a href="mailto:mangoro@telosgroup.co.uk">mangoro@telosgroup.co.uk</a> with your trade and the area you cover. Marcus replies himself.</p>
       <p class="note">Already helping <!--gen:firm_count-->over 150<!--/gen:firm_count--> firms across waste and recycling, cleaning, grounds, tree surgery and building maintenance.</p>
-      <p class="week"><!--gen:ticker-->Week to 8 Dec  •  47 firms joined this week  •  167 new tenders in our trades this week  •  1,989 new contract awards recorded this week<!--/gen:ticker--></p>
       <div class="recent"><!--gen:recent_tenders--><p class="recent-h" aria-hidden="true">Tenders advertised in our trades in the last 14 days</p><div class="tape" role="region" aria-label="Tenders advertised in our trades in the last 14 days" style="--tape-s:123s"><span class="tape-tag" aria-hidden="true">New</span><div class="tape-view"><div class="tape-track"><ul class="tape-list"><li><a href="/#signup"><b>Printing</b><span class="tape-sep"> · </span><span class="tape-a">East Anglia</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup"><b>Playgrounds</b><span class="tape-sep"> · </span><span class="tape-a">Inner London</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup"><b>Tree surgery</b><span class="tape-sep"> · </span><span class="tape-a">Bedfordshire or Hertfordshire</span><span class="tape-sep"> · </span><span class="tape-v">£500k–£1m</span></a></li><li><a href="/#signup"><b>Building repairs and maintenance</b><span class="tape-sep"> · </span><span class="tape-a">Leicestershire, Rutland or Northamptonshire</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup"><b>Scaffolding</b><span class="tape-sep"> · </span><span class="tape-a">Derbyshire or Nottinghamshire</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup"><b>Building repairs and maintenance</b><span class="tape-sep"> · </span><span class="tape-a">London</span><span class="tape-sep"> · </span><span class="tape-v">£50k–£100k</span></a></li><li><a href="/#signup"><b>Playgrounds</b><span class="tape-sep"> · </span><span class="tape-a">East Anglia</span><span class="tape-sep"> · </span><span class="tape-v">£50k–£100k</span></a></li><li><a href="/#signup"><b>Dog warden and kennelling</b><span class="tape-sep"> · </span><span class="tape-a">Derbyshire or Nottinghamshire</span><span class="tape-sep"> · </span><span class="tape-v">£100k–£250k</span></a></li><li><a href="/#signup"><b>Catering</b><span class="tape-sep"> · </span><span class="tape-a">Birmingham and Black Country area</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup"><b>Cleaning</b><span class="tape-sep"> · </span><span class="tape-a">Leicestershire, Rutland or Northamptonshire</span><span class="tape-sep"> · </span><span class="tape-v">£250k–£500k</span></a></li><li><a href="/#signup"><b>Void works</b><span class="tape-sep"> · </span><span class="tape-a">North East</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup"><b>Demolition and asbestos</b><span class="tape-sep"> · </span><span class="tape-a">London</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup"><b>Roofing</b><span class="tape-sep"> · </span><span class="tape-a">West Midlands</span><span class="tape-sep"> · </span><span class="tape-v">£100k–£250k</span></a></li><li><a href="/#signup"><b>Cleaning</b><span class="tape-sep"> · </span><span class="tape-a">South West</span><span class="tape-sep"> · </span><span class="tape-v">£25k–£50k</span></a></li><li><a href="/#signup"><b>Security guarding</b><span class="tape-sep"> · </span><span class="tape-a">Northern Ireland</span><span class="tape-sep"> · </span><span class="tape-v">£100k–£250k</span></a></li><li><a href="/#signup"><b>Catering</b><span class="tape-sep"> · </span><span class="tape-a">Birmingham and Black Country area</span><span class="tape-sep"> · </span><span class="tape-v">£250k–£500k</span></a></li><li><a href="/#signup"><b>Painting and decorating</b><span class="tape-sep"> · </span><span class="tape-a">County Durham or Teesside</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup"><b>School and community transport</b><span class="tape-sep"> · </span><span class="tape-a">Derbyshire or Nottinghamshire</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup"><b>Water hygiene</b><span class="tape-sep"> · </span><span class="tape-a">Lancashire</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup"><b>Security systems</b><span class="tape-sep"> · </span><span class="tape-a">Merseyside</span><span class="tape-sep"> · </span><span class="tape-v">£250k–£500k</span></a></li></ul><ul class="tape-list" aria-hidden="true"><li><a href="/#signup" tabindex="-1"><b>Printing</b><span class="tape-sep"> · </span><span class="tape-a">East Anglia</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>Playgrounds</b><span class="tape-sep"> · </span><span class="tape-a">Inner London</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>Tree surgery</b><span class="tape-sep"> · </span><span class="tape-a">Bedfordshire or Hertfordshire</span><span class="tape-sep"> · </span><span class="tape-v">£500k–£1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>Building repairs and maintenance</b><span class="tape-sep"> · </span><span class="tape-a">Leicestershire, Rutland or Northamptonshire</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>Scaffolding</b><span class="tape-sep"> · </span><span class="tape-a">Derbyshire or Nottinghamshire</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>Building repairs and maintenance</b><span class="tape-sep"> · </span><span class="tape-a">London</span><span class="tape-sep"> · </span><span class="tape-v">£50k–£100k</span></a></li><li><a href="/#signup" tabindex="-1"><b>Playgrounds</b><span class="tape-sep"> · </span><span class="tape-a">East Anglia</span><span class="tape-sep"> · </span><span class="tape-v">£50k–£100k</span></a></li><li><a href="/#signup" tabindex="-1"><b>Dog warden and kennelling</b><span class="tape-sep"> · </span><span class="tape-a">Derbyshire or Nottinghamshire</span><span class="tape-sep"> · </span><span class="tape-v">£100k–£250k</span></a></li><li><a href="/#signup" tabindex="-1"><b>Catering</b><span class="tape-sep"> · </span><span class="tape-a">Birmingham and Black Country area</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>Cleaning</b><span class="tape-sep"> · </span><span class="tape-a">Leicestershire, Rutland or Northamptonshire</span><span class="tape-sep"> · </span><span class="tape-v">£250k–£500k</span></a></li><li><a href="/#signup" tabindex="-1"><b>Void works</b><span class="tape-sep"> · </span><span class="tape-a">North East</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>Demolition and asbestos</b><span class="tape-sep"> · </span><span class="tape-a">London</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>Roofing</b><span class="tape-sep"> · </span><span class="tape-a">West Midlands</span><span class="tape-sep"> · </span><span class="tape-v">£100k–£250k</span></a></li><li><a href="/#signup" tabindex="-1"><b>Cleaning</b><span class="tape-sep"> · </span><span class="tape-a">South West</span><span class="tape-sep"> · </span><span class="tape-v">£25k–£50k</span></a></li><li><a href="/#signup" tabindex="-1"><b>Security guarding</b><span class="tape-sep"> · </span><span class="tape-a">Northern Ireland</span><span class="tape-sep"> · </span><span class="tape-v">£100k–£250k</span></a></li><li><a href="/#signup" tabindex="-1"><b>Catering</b><span class="tape-sep"> · </span><span class="tape-a">Birmingham and Black Country area</span><span class="tape-sep"> · </span><span class="tape-v">£250k–£500k</span></a></li><li><a href="/#signup" tabindex="-1"><b>Painting and decorating</b><span class="tape-sep"> · </span><span class="tape-a">County Durham or Teesside</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>School and community transport</b><span class="tape-sep"> · </span><span class="tape-a">Derbyshire or Nottinghamshire</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>Water hygiene</b><span class="tape-sep"> · </span><span class="tape-a">Lancashire</span><span class="tape-sep"> · </span><span class="tape-v">over £1m</span></a></li><li><a href="/#signup" tabindex="-1"><b>Security systems</b><span class="tape-sep"> · </span><span class="tape-a">Merseyside</span><span class="tape-sep"> · </span><span class="tape-v">£250k–£500k</span></a></li></ul></div></div></div><!--/gen:recent_tenders--></div>
     </div>
 
@@ -674,6 +706,63 @@
   cb.addEventListener('change', several);
   tiles.forEach(function (b) { b.addEventListener('click', function () { tap(b.getAttribute('data-r')); }); });
   pick.hidden = false;
+})();
+</script>
+<script>
+/* This week's band: the generated line ("Week to <date>  •  <n> firms joined this week  •  ...") becomes the date in
+   the tag and one item per figure, number in bold. If the items overflow one line and motion is allowed they move
+   slowly (list twice, the copy aria-hidden); otherwise they wrap. Re-checked on resize and on a motion change. */
+(function () {
+  var band = document.querySelector('.weekband');
+  if (!band) return;
+  var text = band.querySelector('.wb-text'), tag = band.querySelector('.wb-tag'), view = band.querySelector('.wb-view');
+  var parts = text.textContent.split('•').map(function (s) { return s.trim(); }).filter(Boolean);
+  var dated = /^Week to /.test(parts[0] || '');
+  if (dated) tag.textContent = parts.shift();
+  if (!parts.length) return;
+  var ul = document.createElement('ul');
+  ul.className = 'wb-list';
+  parts.forEach(function (s) {
+    var li = document.createElement('li'), m = /^([\d,.]+)\s+(.*)$/.exec(s);
+    if (dated) s = s.replace(/\s+this week$/, '');
+    if (m) {
+      var b = document.createElement('b');
+      b.textContent = m[1];
+      li.appendChild(b);
+      li.appendChild(document.createTextNode(dated ? m[2].replace(/\s+this week$/, '') : m[2]));
+    } else li.textContent = s;
+    ul.appendChild(li);
+  });
+  var track = document.createElement('div');
+  track.className = 'wb-track';
+  track.appendChild(ul);
+  text.hidden = true;
+  view.appendChild(track);
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null, copy = null, lastW = 0;
+  function fit() {
+    if (copy) { track.removeChild(copy); copy = null; }
+    band.classList.remove('run');
+    band.classList.add('measure');
+    var over = ul.scrollWidth > view.clientWidth + 1;
+    band.classList.remove('measure');
+    if (!over || !mq || mq.matches) return;
+    copy = ul.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    track.appendChild(copy);
+    track.style.setProperty('--wb-s', Math.max(18, Math.round(ul.scrollWidth / 35)) + 's');
+    band.classList.add('run');
+  }
+  fit();
+  lastW = window.innerWidth;
+  var t;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    clearTimeout(t);
+    t = setTimeout(fit, 150);
+  });
+  if (mq) (mq.addEventListener ? mq.addEventListener('change', fit) : mq.addListener(fit));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 </script>
 <script>
