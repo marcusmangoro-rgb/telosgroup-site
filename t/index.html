@@ -18,6 +18,8 @@
   7 Dec 2026: the same click is also sent to our own server (POST https://signup.telosgroup.co.uk/c/<key>, no cookies,
   no body beyond "v=1"; tender-digest telos/click_beacon.py), which counts every click, repeats included, at once. The
   server keeps the time, the key and a browser class (phone, computer, automated); never the IP address.
+  21 Dec 2026: the edge forwarder netlify/edge-functions/track.js now answers /t/ first (302, counted on our server);
+  this page is its fallback and also takes d=h (home), d=l<key> (a list page) and signed u= links (see track.js).
   Keep PORTALS identical to click_track.PORTALS (tests/test_click_tracking.py in tendertip-alerts compares them).
 -->
 <style>
@@ -60,9 +62,29 @@
     try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; }
   }
   function destination(code) {
+    if (code === 'h') return '/';
+    if (code.charAt(0) === 'l' && /^[a-z2-7]{20}$/.test(code.slice(1))) return '/f/' + code.slice(1) + '/';
     var p = Object.prototype.hasOwnProperty.call(PORTALS, code.charAt(0)) ? PORTALS[code.charAt(0)] : null;
     var ref = code.slice(1);
     return p && p[1].test(ref) ? p[0] + ref : '';
+  }
+  // 21 Dec 2026: links to any other page carry the address and an Ed25519 signature made only by the Monday build
+  // (u= and s=). The site's edge forwarder normally checks it before this page loads; this is the fallback, in the
+  // browser. A link that does not check out goes to the home page.
+  var PUBLIC_KEY = '5sBhxSBrAf2pldqda5kfb9fCWXFXgge8NjliKwym3mU';
+  function unb64u(s) {
+    var t = s.replace(/-/g, '+').replace(/_/g, '/'), bin = atob(t + '==='.slice((t.length + 3) % 4)), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function signed(k, s, u, done) {
+    try {
+      var dest = /^https?:\/\//i.test(u) ? u : 'https://' + u, x = new URL(dest);
+      if (!/^https?:$/.test(x.protocol) || /\s/.test(u) || !/^[a-z2-7]{12}$/.test(k) || !/^[A-Za-z0-9_-]{86}$/.test(s)) return done('');
+      crypto.subtle.importKey('raw', unb64u(PUBLIC_KEY), {name: 'Ed25519'}, false, ['verify']).then(function (key) {
+        return crypto.subtle.verify({name: 'Ed25519'}, key, unb64u(s), new TextEncoder().encode('tt1\n' + k + '\n' + dest));
+      }).then(function (ok) { done(ok ? x.href : ''); }, function () { done(''); });
+    } catch (e) { done(''); }
   }
   function looksAutomated() {
     var ua = navigator.userAgent || '';
@@ -81,17 +103,18 @@
     try { new Image().src = url; return true; } catch (e) { return false; }
   }
 
-  var code = param('d'), dest = destination(code);
-  if (!dest) {
-    document.getElementById('h').textContent = 'Link not recognised';
-    document.getElementById('bad').hidden = false;
-    return;
+  function go(dest, code) {
+    if (!dest) { location.replace('/'); return; }
+    var link = document.getElementById('link');
+    link.href = dest;
+    document.getElementById('go').hidden = false;
+    var waitForImage = count(param('k'), code);
+    setTimeout(function () { location.replace(dest); }, waitForImage ? 250 : 0);
   }
-  var link = document.getElementById('link');
-  link.href = dest;
-  document.getElementById('go').hidden = false;
-  var waitForImage = count(param('k'), code);
-  setTimeout(function () { location.replace(dest); }, waitForImage ? 250 : 0);
+  var code = param('d');
+  if (code) { go(destination(code), code); }
+  else if (param('u')) { signed(param('k'), param('s'), param('u'), function (d) { go(d, 'u'); }); }
+  else { go('', ''); }
 })();
 </script>
 </body>
