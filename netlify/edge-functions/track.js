@@ -27,6 +27,47 @@ const PORTALS = {
   c: ['https://www.contractsfinder.service.gov.uk/Notice/', /^(?:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/],
   s: ['https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=', /^(?:[A-Z]{3}\d{3,9})$/],
 };
+// 22 Dec 2026: the signature link (d=h) carries r=email from the email builders; the home page then knows the visitor came
+// from an email (?ref=email), so a sign-up can be counted by source. Only these values pass.
+const REFS = new Set(['email']);
+// 22 Dec 2026: mail-security services that open the links in mail to check them, by their published or registered
+// address blocks (ARIN / RIPE records of AS22843, AS26211 and AS52129 Proofpoint; AS30031 Mimecast; AS15324 Barracuda;
+// Microsoft Exchange Online Protection's published ranges). A hit from one is sent as sn=<name> and never counted as a
+// person (tender-digest crm/clicks.py). The address itself is still never sent.
+const SCANNER_NETS = [
+  ['proofpoint', ['67.231.144.0/20', '148.163.128.0/19', '205.220.160.0/19', '185.132.180.0/22', '185.183.28.0/22',
+                  '208.84.64.0/22', '208.86.200.0/22', '66.159.224.0/19', '208.56.8.0/22']],
+  ['mimecast', ['205.139.110.0/24', '207.211.30.0/24', '207.211.31.0/25', '170.10.128.0/21', '91.220.42.0/24', '185.58.84.0/22', '195.130.217.0/24',
+                '41.74.192.0/22', '103.96.20.0/22']],
+  ['barracuda', ['64.235.144.0/20', '209.222.80.0/21']],
+  ['microsoft', ['40.92.0.0/15', '40.107.0.0/16', '52.100.0.0/14', '104.47.0.0/17']],
+];
+
+function ip4(s) {
+  const m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(String(s || ''));
+  if (!m) return null;
+  const p = m.slice(1).map(Number);
+  return p.some((x) => x > 255) ? null : ((p[0] << 24) >>> 0) + (p[1] << 16) + (p[2] << 8) + p[3];
+}
+
+export function scannerNet(ip) {
+  const a = ip4(ip);
+  if (a === null) return '';
+  for (const [name, nets] of SCANNER_NETS) {
+    for (const n of nets) {
+      const [base, bits] = n.split('/');
+      const b = ip4(base), k = Number(bits);
+      const mask = k === 0 ? 0 : (0xffffffff << (32 - k)) >>> 0;
+      if (b !== null && ((a & mask) >>> 0) === ((b & mask) >>> 0)) return name;
+    }
+  }
+  return '';
+}
+
+export function homeDest(r) {
+  return REFS.has(String(r || '')) ? HOME + '?ref=' + r : HOME;
+}
+
 const AUTOMATED = /bot\b|bot\/|crawl|spider|slurp|headless|preview|scan|monitor|python|curl|wget|java\/|go-http|okhttp|libwww|httpclient|axios|node-fetch|undici|phantom|selenium|puppeteer|playwright|lighthouse|proofpoint|mimecast|barracuda|safelinks|urldefense|symantec|forcepoint|trend ?micro|sophos|ironport|fireeye|cisco|zscaler|telos-?check/i;
 
 export function codeDest(code) {
@@ -87,6 +128,7 @@ export async function beaconBody(request, context) {
     pf: purpose.includes('prefetch') || purpose.includes('prerender') ? '1' : '0',
     cc: ((context && context.geo && context.geo.country && context.geo.country.code) || '').slice(0, 2),
     c: ip ? await hashHex('tt-conn|' + ip) : '',
+    sn: scannerNet(ip),
   });
   return f.toString();
 }
@@ -136,7 +178,7 @@ export default async (request, context) => {
   }
   let dest = '';
   try {
-    if (q.get('d')) dest = codeDest(q.get('d'));
+    if (q.get('d')) dest = q.get('d') === 'h' ? homeDest(q.get('r')) : codeDest(q.get('d'));
     else if (q.get('u')) dest = await signedDest(k, q.get('s'), q.get('u'));
   } catch (e) {
     return context.next();       // could not check here (e.g. no Ed25519): the page checks in the browser

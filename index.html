@@ -498,6 +498,7 @@
       <p>Tell us about your firm and we will set up your Monday email.</p>
       <form class="signup" method="post" action="https://signup.telosgroup.co.uk/signup" id="su-form">
       <input type="hidden" name="page" value="home">
+      <input type="hidden" name="ref" value="">
       <div class="su-hp" aria-hidden="true"><label>Leave this empty<input type="text" name="tt_leave_blank" tabindex="-1" autocomplete="off"></label></div>
       <div class="su-grid">
         <label>Your name<input type="text" name="name" required maxlength="80" autocomplete="name"></label>
@@ -513,7 +514,7 @@
       <label class="su-check"><input type="checkbox" name="privacy" value="1" required> I have read the <a href="privacy.html">privacy note</a>.</label>
       <button class="cta" type="submit">Get the Monday email</button>
       <p class="su-note">We will email you to confirm your details. They are used only to set up your Monday email.</p>
-    </form>
+    </form><script>(function(){try{var ok=/^(email|contracts|search|link|site)$/,s=window.sessionStorage,r=new URLSearchParams(location.search).get('ref')||'';if(!ok.test(r))r='';if(!r&&document.referrer){var u=new URL(document.referrer),h=u.hostname.replace(/^www\./,'');if(h==='telosgroup.co.uk'){if(/(^\/contracts(\/|$))|-contracts-/.test(u.pathname))r='contracts';}else if(/(^|\.)(google|bing|duckduckgo|yahoo|ecosia|brave|startpage|qwant)\./.test(h))r='search';else if(/(^|\.)(mail\.google|outlook\.(live|office|office365)|mail\.yahoo)\.|webmail|^mail\./.test(h))r='email';else r='link';}if(r&&s&&!s.getItem('tt_ref'))s.setItem('tt_ref',r);var v=(s&&s.getItem('tt_ref'))||r,f=document.querySelectorAll('form.signup input[name=ref]');for(var i=0;i<f.length;i++)f[i].value=v;}catch(e){}})();</script>
     </div>
   </section>
 

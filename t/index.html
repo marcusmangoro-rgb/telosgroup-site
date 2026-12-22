@@ -62,7 +62,7 @@
     try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; }
   }
   function destination(code) {
-    if (code === 'h') return '/';
+    if (code === 'h') return param('r') === 'email' ? '/?ref=email' : '/';
     if (code.charAt(0) === 'l' && /^[a-z2-7]{20}$/.test(code.slice(1))) return '/f/' + code.slice(1) + '/';
     var p = Object.prototype.hasOwnProperty.call(PORTALS, code.charAt(0)) ? PORTALS[code.charAt(0)] : null;
     var ref = code.slice(1);
